@@ -1,6 +1,5 @@
 import express from "express";
 import AWS from 'aws-sdk';
-import sharp from"sharp"
 
 const router = express.Router();
 
@@ -48,7 +47,6 @@ router.post("/upload",(req, res) => {
         region: "us-east-2"
     });
 
-    // let updatedFile = sharp.resize({width:512, height:512}).toFormat("png").toBuffer().then((outputBuffer) => console.log(outputBuffer));
 
     const data = Buffer.from(req.files.image.data,'binary')
 

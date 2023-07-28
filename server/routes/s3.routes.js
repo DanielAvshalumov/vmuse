@@ -46,27 +46,41 @@ router.post("/upload",(req, res) => {
         secretAccessKey: process.env.AWS_S3_SECRET_KEY,
         region: "us-east-2"
     });
+    // TODO: if @{img.size} is too large, then throw
+    const img = req.files.image;
 
+    if(img.size > 100000000000) {
+        console.log("File size too large");
+        res.send({
+            "status code": 413,
+            "response_data" : "File size too large"
+        });
+    } else {
+        const data = Buffer.from(req.files.image.data,'binary')
 
-    const data = Buffer.from(req.files.image.data,'binary')
+        console.log(data.BYTES_PER_ELEMENT);
+        console.log(img);
 
-    const params = {
-        Bucket: 'vmagbucket',
-        Key: req.files.image.name,
-        Body: data
-    }
-
-    S3.upload(params, (err, data) => {
-        if(err) {
-            console.log(err.message);
-            throw err;
+        const params = {
+            Bucket: 'vmagbucket',
+            Key: req.files.image.name,
+            Body: data
         }
 
-        res.send({
-            "status_code" : 200,
-            "response_data" : data
-        });
-    })
+        S3.upload(params, (err, data) => {
+            if(err) {
+                console.log(err.message);
+                throw err;
+            }
+
+            res.send({
+                "status_code" : 200,
+                "response_data" : data
+            });
+        })
+    }
+
+    
 })
 
 export default router;

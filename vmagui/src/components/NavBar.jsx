@@ -22,9 +22,9 @@ const NavBar = () => {
                         <Typography variant="h3" ml={2} mr={8}>VirtualMuse</Typography>
                         <Box display="flex">
                             
-                            <Button  sx={{ marginLeft:"25px", color:"white"}} onClick={navDashboard} >Dashboard</Button>
+                            <Button  sx={{ marginLeft:"25px", color:"white"}} onClick={navDashboard} >Generate</Button>
                             <Button  sx={{ marginLeft:"50px", color:"white" }} onClick={navAdvanced}>Advanced</Button>
-                            <Button  sx={{ marginLeft:"50px", color:"white"}} onClick={navProfile}>Profile</Button>
+                            <Button  sx={{ marginLeft:"50px", color:"white"}} onClick={navProfile}>Train</Button>
 
                             <Button variant="contained" sx={{ marginLeft: "750px" }}>Sign Out</Button>
                             <Button variant="standard" sx={{ color: "white" }}>Sign Up</Button>

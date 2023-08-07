@@ -16,8 +16,8 @@ const Main = () => {
     const [batch, setBatch] = useState(1);
     const [loading, setLoading] = useState(false);
 
-    let apiKey = "b416ef6e-38a2-458c-9c9b-8fa97021f48b";
-    let modelKey = "1edcca19-3f4e-4604-a95d-63bbd95dec68";
+    let apiKey = "";
+    let modelKey = "";
 
     let modelInputs = {
         "input":{
@@ -44,7 +44,7 @@ const Main = () => {
         "sampler_name": "Euler",
         "batch_size": 1,
         "n_iter": 1,
-        "steps": 50,
+        "steps": steps,
         "cfg_scale": 7,
         "width": 512,
         "height": 512,
@@ -69,8 +69,8 @@ const Main = () => {
       }}
 
     let inputJSON = {
-        "apiKey" : apiKey,
-        "modelKey" : modelKey,
+        "apiKey" : process.env.API_KEY,
+        "modelKey" : process.env.MODEL_KEY,
         "modelInputs" : modelInputs
     }
 
@@ -78,7 +78,7 @@ const Main = () => {
     // Functions
     const handleRequest = async () => {
         setLoading(true);
-        const res = await Gateway.generateImage(inputJSON).then(response => {
+        const res = await Gateway.generateImage(modelInputs).then(response => {
             console.log(response);
             let base64Image = response.data.modelOutputs[0].images;
             console.log(base64Image);

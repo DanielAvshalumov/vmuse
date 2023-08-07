@@ -1,3 +1,10 @@
+
 .download-pic:hover {
     cursor: pointer;
 }
+
+body {
+    background: url(../public/HeroBanner.png) no-repeat center center fixed;
+    background-size: cover;
+}
+

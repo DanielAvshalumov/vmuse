@@ -1,8 +1,8 @@
 import express from "express";
 import AWS from 'aws-sdk';
+import sharp from "sharp";
 
 const router = express.Router();
-
 
 router.get("/album", (req, res) => {
 
@@ -36,7 +36,7 @@ router.get("/album", (req, res) => {
     
 })
 
-router.post("/upload",(req, res) => {
+router.post("/upload", (req, res) => {
     
     const S3 = new AWS.S3();
     console.log(process.env.AWS_S3_ACCESS_KEY);
@@ -47,7 +47,14 @@ router.post("/upload",(req, res) => {
         region: "us-east-2"
     });
     // TODO: if @{img.size} is too large, then throw
-    const img = req.files.image;
+    let img = req.files.image;
+
+    // let compressedImageBuffer = await sharp(img).resize({
+    //     width: 512,
+    //     height: 512,
+    //     fit: 'cover'
+    // }).toBuffer();
+    
 
     if(img.size > 100000000000) {
         console.log("File size too large");

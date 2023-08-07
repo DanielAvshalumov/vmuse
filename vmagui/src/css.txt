@@ -1,0 +1,177 @@
+/* Hero Banner */
+
+position: relative;
+width: 1539px;
+height: 1200px;
+
+background: #120D16;
+
+
+/* bg-gradient-img */
+
+position: absolute;
+width: 2655.18px;
+height: 2655.18px;
+left: -1431px;
+top: -474px;
+
+
+
+/* Group */
+
+position: absolute;
+width: 3309.04px;
+height: 3686.39px;
+left: 3487.23px;
+top: -57.44px;
+
+transform: matrix(-0.98, -0.22, -0.22, 0.98, 0, 0);
+
+
+/* Eclipse */
+
+position: absolute;
+left: 86.75%;
+right: -43.35%;
+top: 42%;
+bottom: 28.82%;
+
+background: linear-gradient(180deg, #173B80 0%, #11573E 100%);
+filter: blur(100px);
+transform: matrix(-0.98, -0.22, -0.22, 0.98, 0, 0);
+
+
+/* Rectangle 29 */
+
+position: absolute;
+left: 69.49%;
+right: 3.32%;
+top: 52%;
+bottom: 28.1%;
+
+background: linear-gradient(180deg, rgba(24, 255, 158, 0) 0%, #17FFE3 100%);
+filter: blur(100px);
+transform: matrix(-0.98, -0.22, -0.22, 0.98, 0, 0);
+
+
+/* Group 1 */
+
+position: absolute;
+width: 3178.25px;
+height: 1875.37px;
+left: 994.74px;
+top: 3167.89px;
+
+transform: matrix(0.71, -0.7, -0.7, -0.71, 0, 0);
+
+
+/* Union */
+
+position: absolute;
+left: 37.46%;
+right: -57.16%;
+top: 119.31%;
+bottom: -89.94%;
+
+background: rgba(24, 75, 255, 0.4);
+filter: blur(100px);
+transform: matrix(0.71, -0.7, -0.7, -0.71, 0, 0);
+
+
+/* Texture */
+
+position: absolute;
+left: -10.81%;
+right: 0.39%;
+top: 58.8%;
+bottom: -15.51%;
+
+background: url(.png);
+mix-blend-mode: overlay;
+opacity: 0.7;
+transform: matrix(0.96, 0.27, 0.27, -0.96, 0, 0);
+
+
+/* bg-gradient-img */
+
+position: absolute;
+width: 1246px;
+height: 998px;
+left: 354px;
+top: 0px;
+
+
+
+/* Group */
+
+position: absolute;
+width: 1315.49px;
+height: 1504.47px;
+left: 5.57px;
+top: 114.12px;
+
+transform: rotate(-60deg);
+
+
+/* Eclipse */
+
+position: absolute;
+left: 19.61%;
+right: 0.51%;
+top: 6.73%;
+bottom: -6.4%;
+
+background: linear-gradient(180deg, rgba(0, 194, 255, 0) 0%, #FF29C3 100%);
+filter: blur(100px);
+transform: rotate(-60deg);
+
+
+/* Rectangle 29 */
+
+position: absolute;
+left: 61.94%;
+right: -0.33%;
+top: 7.33%;
+bottom: 24.73%;
+
+background: linear-gradient(180deg, rgba(24, 75, 255, 0) 0%, #174AFF 100%);
+filter: blur(100px);
+transform: rotate(-60deg);
+
+
+/* Group 1 */
+
+position: absolute;
+width: 1315.49px;
+height: 1504.47px;
+left: 5.57px;
+top: 114.12px;
+
+transform: rotate(-60deg);
+
+
+/* Union */
+
+position: absolute;
+left: 0.45%;
+right: -6.02%;
+top: 11.43%;
+bottom: -62.18%;
+
+background: rgba(24, 75, 255, 0.4);
+filter: blur(100px);
+transform: rotate(-60deg);
+
+
+/* Texture */
+
+position: absolute;
+left: -10.43%;
+right: -45.43%;
+top: 39.84%;
+bottom: -85.7%;
+
+background: url(.png);
+mix-blend-mode: overlay;
+opacity: 0.7;
+transform: rotate(-60deg);

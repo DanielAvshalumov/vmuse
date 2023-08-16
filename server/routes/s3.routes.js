@@ -35,6 +35,7 @@ router.get("/album", async (req, res) => {
     setTimeout(() => {
         userName = userName.S.toLowerCase();
         console.log('user data:', userName);
+        console.log('res:', result);
         S3.listObjects( { Bucket: 'vmagbucket' } )
         .promise()
         .then(data => {
@@ -54,7 +55,7 @@ router.get("/album", async (req, res) => {
                 "response_data" : signedUrlList
             })
         })
-    },1000);
+    },500);
     let signedUrlList = [];
     
 

@@ -32,6 +32,7 @@ router.get("/album", (req, res) => {
             return userName;
         }
     });
+    let signedUrlList = [];
     setTimeout(() => {
         userName = userName.S.toLowerCase();
         console.log('user data:', userName);
@@ -56,7 +57,6 @@ router.get("/album", (req, res) => {
             })
         })
     },500);
-    let signedUrlList = [];
     
 
     
@@ -113,6 +113,112 @@ router.post("/upload", (req, res) => {
     }
 
     
+})
+
+router.post("/auth", (req, res) => {
+    const signUpUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
+
+    const signInHeaders = {
+        'Content-Type': 'application/x-amz-json-1.1',
+        'X-Amz-Target': 'AWSCognitoIdentityProviderService.InitiateAuth',
+    }
+    const signInBody = {
+        "AuthFlow": "USER_PASSWORD_AUTH",
+        "ClientId": "6946r7ud6upca38ftmak3649rl",
+        "AuthParameters": {
+            "USERNAME": "Danila",
+            "PASSWORD": "Mymom@666",
+            "SECRET_HASH": "srIihqeBiw6QfIiYTptn1PfzbcdYR55ZM9hkL2c4geY="
+        }
+    }
+
+    let sendRes
+
+    const result = fetch(signUpUrl, {
+        method: "POST",
+        headers: signInHeaders,
+        body: signInBody
+    }).then(data => {
+        console.log(data);
+        res.send({
+            "status code" : 200,
+            "data": data.json()
+        })
+    })
+
+    console.log(sendRes);
+    console.log(result);
+})
+
+router.post("/generate", async (req, res) => {
+    const url = "https://rwz4gyjmc2.execute-api.us-east-2.amazonaws.com/v2/znaawg0pynu908/runsync";
+    const jwt_token = "eyJraWQiOiJBRDAwMjRTeXBUakRvRnh1Zmt4NWFxN0dma3lkVWFnTXZyS1ZkTnE0NXEwPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyMTBiNjU3MC0yMGMxLTcwZmEtMjcxYi02ZGQxZWVlMmM3MTMiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiYmlydGhkYXRlIjoiMDJcLzE1XC8xOTk5IiwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLnVzLWVhc3QtMi5hbWF6b25hd3MuY29tXC91cy1lYXN0LTJfNmk0QXg1aXF1IiwicGhvbmVfbnVtYmVyX3ZlcmlmaWVkIjpmYWxzZSwiY29nbml0bzp1c2VybmFtZSI6ImRhbmlsYSIsImdpdmVuX25hbWUiOiJEYW5pZWwiLCJvcmlnaW5fanRpIjoiZTliOWVlNjAtMzZmNC00Y2JiLWE1MzktZDgxYmMwNDkzM2QyIiwiYXVkIjoiNjk0NnI3dWQ2dXBjYTM4ZnRtYWszNjQ5cmwiLCJldmVudF9pZCI6ImY1YWVhMmM2LWNkOGUtNDE5Yy04N2Q3LTcwOThiZDkxMTBlNiIsInRva2VuX3VzZSI6ImlkIiwiYXV0aF90aW1lIjoxNjkyMzA3NjE3LCJwaG9uZV9udW1iZXIiOiIrNzE4MzA4NzAyMiIsImV4cCI6MTY5MjMxMTIxNywiaWF0IjoxNjkyMzA3NjE3LCJmYW1pbHlfbmFtZSI6IkF2c2hhbHVtb3YiLCJqdGkiOiJlMDQ5NmEyYi04YjM3LTQxYzQtYTIzMS1lMTE1NDQ4OTI3OWUiLCJlbWFpbCI6ImF2c2hhbHVtb3YuZGFuaWVsQGdtYWlsLmNvbSJ9.fBVx8Yy3_4mm_QEi1xvzn1oKvQEIpHijFWkkejRvp8fOw7EMzRSflXZ6uEUz6aIibmQ0cHiiUzNMGVvYXoZXpDhP90UeIA1pUwbzFvNddlXGMr-C7-7Letby6yabzbID6DStzwn2aYsYyXI3EAZjKu77nYzxgRNFzgqf9v0Fc3Cs5lvR_Za7PUdysEz8kjjmeZPm4vsnu6_m8gz_kIrHt_VLxLST0XhAlG56YCXB8NGhpqgZx6s539o5C2KDrtimDr-8CHBF5AVxGUvksYu4nexinlibyd-Rg8agluB66zXJ2k-4_q76DltCa8Y5xwe0fpHotDbO_mmQYvf6zP_jYQ";
+    const body = {
+        "input":{
+        "prompt": "your moms big tits, kneeling down on her knees, looking up",
+        "negative_prompt": "",
+        "enable_hr": false,
+        "denoising_strength": 0,
+        "firstphase_width": 0,
+        "firstphase_height": 0,
+        "hr_scale": 2,
+        "hr_upscaler": "",
+        "hr_second_pass_steps": 0,
+        "hr_resize_x": 0,
+        "hr_resize_y": 0,
+        "hr_sampler_name": "",
+        "hr_prompt": "",
+        "hr_negative_prompt": "",
+        "styles": [""],
+        "seed": -1,
+        "subseed": -1,
+        "subseed_strength": 0,
+        "seed_resize_from_h": -1,
+        "seed_resize_from_w": -1,
+        "sampler_name": "Euler",
+        "batch_size": 1,
+        "n_iter": 1,
+        "steps": 50,
+        "cfg_scale": 7,
+        "width": 512,
+        "height": 512,
+        "restore_faces": false,
+        "tiling": false,
+        "do_not_save_samples": false,
+        "do_not_save_grid": false,
+        "eta": 0,
+        "s_min_uncond": 0,
+        "s_churn": 0,
+        "s_tmax": 0,
+        "s_tmin": 0,
+        "s_noise": 1,
+        "override_settings": {},
+        "override_settings_restore_afterwards": false,
+        "script_args": [],
+        "sampler_index": "Euler",
+        "script_name": "",
+        "send_images": true,
+        "save_images": false,
+        "alwayson_scripts": {}
+      }};
+    const headers = {
+        "accept": "application/json",
+        "Auth": `Bearer ${jwt_token}`,
+        "authorization": "FRI8LAHCQEV42PYYBIRTZR0BSMRMV6GQ0OLXOPWN",
+        "content-type": "application/json"
+    }
+    const result = await fetch(url,{
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify(body)
+    }).then(res => res.json())
+    .then(data => {
+        console.log(data)
+        res.send({"status":"200","data":data.output.images});
+    }).catch(err => {
+        console.log(err);
+    })
+    console.log(result);
 })
 
 

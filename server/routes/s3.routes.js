@@ -1,11 +1,11 @@
 import express from "express";
 import AWS from 'aws-sdk';
-import sharp from "sharp";
+
 
 const router = express.Router();
 
 
-router.get("/album", async (req, res) => {
+router.get("/album", (req, res) => {
 
     AWS.config.update({
         accessKeyId: process.env.AWS_S3_ACCESS_KEY,

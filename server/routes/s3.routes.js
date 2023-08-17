@@ -176,7 +176,7 @@ router.post("/generate", async (req, res) => {
         "seed_resize_from_h": -1,
         "seed_resize_from_w": -1,
         "sampler_name": "Euler",
-        "batch_size": 1,
+        "batch_size": 2,
         "n_iter": 1,
         "steps": 50,
         "cfg_scale": 7,

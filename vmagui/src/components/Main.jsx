@@ -80,9 +80,9 @@ const Main = () => {
         setLoading(true);
         const res = await Gateway.generate(modelInputs).then(response => {
             console.log(response);
-            // let base64Image = response.data.modelOutputs[0].images;
-            // console.log(base64Image);
-            // setResImages(base64Image)
+            let base64Image = response.data.data;
+            console.log(base64Image);
+            setResImages(base64Image)
         });
         setLoading(false);
         console.log(resimages)

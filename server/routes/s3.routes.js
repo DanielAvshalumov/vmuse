@@ -64,6 +64,61 @@ router.get("/album", (req, res) => {
     
 })
 
+router.post("/upload/gen", (req, res) => {
+
+    AWS.config.update({
+        accessKeyId: process.env.AWS_S3_ACCESS_KEY,
+        secretAcceskey: process.env.AWS_S3_SECRET_KEY,
+        region: "us-east-2"
+    });
+
+    const S3 = new AWS.S3();
+
+    console.log('hey')
+
+    // let image = req.body.image_data;
+    // let binaryImage = Buffer.from(image,'base64')
+    // const params = {
+    //     Bucket: 'vmagbucket',
+    //     Key : 'daniel/nsfw_image',
+    //     Body : binaryImage,
+    //     ContentType: 'image/png'
+    // }
+
+    // S3.upload(params, (err, data) => {
+    //     if(err) {
+    //         console.log(err.message);
+    //         throw err;
+    //     }
+
+    //     res.send({
+    //         "status_code" : 200,
+    //         "response_data" : data
+    //     });
+    // })
+
+    // let buf = Buffer.from(hexImage.replace(/^data:image\/\w+;base64,/, ""),'binary');
+
+    // const params = {
+    //     Bucket: 'vmagbucket',
+    //     Key: `daniel/${test}`,
+    //     Body: hexImage
+    // }
+
+    // S3.upload(params, (err, data) => {
+    //     if(err) {
+    //         console.log(err.message);
+    //         throw err;
+    //     }
+
+    //     res.send({
+    //         "status_code" : 200,
+    //         "response_data" : data
+    //     });
+    // })
+
+})
+
 router.post("/upload", (req, res) => {
     
     const S3 = new AWS.S3();
@@ -77,8 +132,11 @@ router.post("/upload", (req, res) => {
 
     const MAX_FILE_SIZE = 100000000000
 
+
     // TODO: if @{img.size} is too large, then throw
+
     let img = req.files.image;
+    console.log(req.files.image.data);
     
 
     if(img.size > MAX_FILE_SIZE) {
@@ -152,10 +210,10 @@ router.post("/auth", (req, res) => {
 
 router.post("/generate", async (req, res) => {
     const url = "https://rwz4gyjmc2.execute-api.us-east-2.amazonaws.com/v2/znaawg0pynu908/runsync";
-    const jwt_token = "eyJraWQiOiJBRDAwMjRTeXBUakRvRnh1Zmt4NWFxN0dma3lkVWFnTXZyS1ZkTnE0NXEwPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyMTBiNjU3MC0yMGMxLTcwZmEtMjcxYi02ZGQxZWVlMmM3MTMiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiYmlydGhkYXRlIjoiMDJcLzE1XC8xOTk5IiwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLnVzLWVhc3QtMi5hbWF6b25hd3MuY29tXC91cy1lYXN0LTJfNmk0QXg1aXF1IiwicGhvbmVfbnVtYmVyX3ZlcmlmaWVkIjpmYWxzZSwiY29nbml0bzp1c2VybmFtZSI6ImRhbmlsYSIsImdpdmVuX25hbWUiOiJEYW5pZWwiLCJvcmlnaW5fanRpIjoiZTliOWVlNjAtMzZmNC00Y2JiLWE1MzktZDgxYmMwNDkzM2QyIiwiYXVkIjoiNjk0NnI3dWQ2dXBjYTM4ZnRtYWszNjQ5cmwiLCJldmVudF9pZCI6ImY1YWVhMmM2LWNkOGUtNDE5Yy04N2Q3LTcwOThiZDkxMTBlNiIsInRva2VuX3VzZSI6ImlkIiwiYXV0aF90aW1lIjoxNjkyMzA3NjE3LCJwaG9uZV9udW1iZXIiOiIrNzE4MzA4NzAyMiIsImV4cCI6MTY5MjMxMTIxNywiaWF0IjoxNjkyMzA3NjE3LCJmYW1pbHlfbmFtZSI6IkF2c2hhbHVtb3YiLCJqdGkiOiJlMDQ5NmEyYi04YjM3LTQxYzQtYTIzMS1lMTE1NDQ4OTI3OWUiLCJlbWFpbCI6ImF2c2hhbHVtb3YuZGFuaWVsQGdtYWlsLmNvbSJ9.fBVx8Yy3_4mm_QEi1xvzn1oKvQEIpHijFWkkejRvp8fOw7EMzRSflXZ6uEUz6aIibmQ0cHiiUzNMGVvYXoZXpDhP90UeIA1pUwbzFvNddlXGMr-C7-7Letby6yabzbID6DStzwn2aYsYyXI3EAZjKu77nYzxgRNFzgqf9v0Fc3Cs5lvR_Za7PUdysEz8kjjmeZPm4vsnu6_m8gz_kIrHt_VLxLST0XhAlG56YCXB8NGhpqgZx6s539o5C2KDrtimDr-8CHBF5AVxGUvksYu4nexinlibyd-Rg8agluB66zXJ2k-4_q76DltCa8Y5xwe0fpHotDbO_mmQYvf6zP_jYQ";
+    const jwt_token = "eyJraWQiOiJMZlAwZ3kzNEZ4QWRlXC82RHdjU0JcL3h6MlNVdkpVZzhsWmNteXJCU1kwNFk9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiIyMTBiNjU3MC0yMGMxLTcwZmEtMjcxYi02ZGQxZWVlMmM3MTMiLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0yLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMl82aTRBeDVpcXUiLCJjbGllbnRfaWQiOiI2OTQ2cjd1ZDZ1cGNhMzhmdG1hazM2NDlybCIsIm9yaWdpbl9qdGkiOiJhNTNlOWM1Zi03NDVkLTRlMjAtYjM5NC0zN2FkNDA3MGJmNjEiLCJldmVudF9pZCI6IjNiNjkyMjc4LTJkN2UtNDY1NS1hZGNhLTE0NTRlMThhZGI5YyIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiYXdzLmNvZ25pdG8uc2lnbmluLnVzZXIuYWRtaW4iLCJhdXRoX3RpbWUiOjE2OTIzMjE5MjYsImV4cCI6MTY5MjMyNTUyNSwiaWF0IjoxNjkyMzIxOTI2LCJqdGkiOiJkZGQ0YTJmOS0wNWRhLTQ3MzYtYjczMC00ZmFiNWYxY2ZlMzEiLCJ1c2VybmFtZSI6ImRhbmlsYSJ9.p4TifNErbbvbeiRQciGOrBIYDmovQly32w-J2sbWsNmvo9cb9BtAwPWoXbsiUukfHAKqbLpptNmvy5ZP737vvGWIPYE_O_lPAOPf8-UKxpxt7kx66tklf1Jvr20BvheQPlx1BWehbUUYVJCnjE9IjKWYaHcsuiMCCPWtrV-1Q9NVra76Ch441iuqB5PFxUSP_cDUUVlLmXKdsz649FhYn5F0fCxRjFiS9xvr9vA89N-_nnGv_J8oHszze_ku5swS3kKTvTYXsxzdqiNOdxdKnCJceISX4tu01XE_23UsQT10giySr5__ktgA6Re_hKdfWPUDDUyuutTFw6ch2SyJRA";
     const body = {
         "input":{
-        "prompt": "your moms big tits, kneeling down on her knees, looking up",
+        "prompt": "beautiful women, kneeling down on her knees, looking up",
         "negative_prompt": "",
         "enable_hr": false,
         "denoising_strength": 0,
@@ -176,7 +234,7 @@ router.post("/generate", async (req, res) => {
         "seed_resize_from_h": -1,
         "seed_resize_from_w": -1,
         "sampler_name": "Euler",
-        "batch_size": 2,
+        "batch_size": 3,
         "n_iter": 1,
         "steps": 50,
         "cfg_scale": 7,

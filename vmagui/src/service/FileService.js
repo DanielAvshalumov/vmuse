@@ -7,6 +7,10 @@ class FileService {
         return axios.post(base+"/upload", body, {headers:{'Content-Type':'multipart/form-data'}});
     }
 
+    uploadGenImageS3(body) {
+        return axios.post(base+"/upload/gen", body, {header:{'Content-Type':'application/json'}});
+    }
+
     getImagesS3() {
         return axios.get(base+"/album", {headers:{'Content-Type':'application/json'}})
     }

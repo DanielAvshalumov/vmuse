@@ -6,7 +6,7 @@ const Gallery = ({resimages, loading}) => {
    
 
     const handleImageUpload = (e) => {
-        let img = e.target.src;
+        let img = e.target.src.substring(22);
         const formData = new FormData();
         formData.append("image_data", img)
         const res = FileService.uploadGenImageS3(formData)

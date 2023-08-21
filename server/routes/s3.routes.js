@@ -1,6 +1,6 @@
 import express from "express";
 import AWS from 'aws-sdk';
-
+import sharp from "sharp"
 
 const router = express.Router();
 
@@ -76,26 +76,28 @@ router.post("/upload/gen", (req, res) => {
 
     console.log('hey')
 
-    // let image = req.body.image_data;
-    // let binaryImage = Buffer.from(image,'base64')
-    // const params = {
-    //     Bucket: 'vmagbucket',
-    //     Key : 'daniel/nsfw_image',
-    //     Body : binaryImage,
-    //     ContentType: 'image/png'
-    // }
+    let image = req.body.image_data;
+    let buff = Buffer.from(image,'base64');
+    console.log(buff);
 
-    // S3.upload(params, (err, data) => {
-    //     if(err) {
-    //         console.log(err.message);
-    //         throw err;
-    //     }
+    
+    const params = {
+        Bucket: 'vmagbucket',
+        Key : 'daniel/new_image',
+        Body : buff,
+    }
 
-    //     res.send({
-    //         "status_code" : 200,
-    //         "response_data" : data
-    //     });
-    // })
+    S3.upload(params, (err, data) => {
+        if(err) {
+            console.log(err.message);
+            throw err;
+        }
+
+        res.send({
+            "status_code" : 200,
+            "response_data" : data
+        });
+    })
 
     // let buf = Buffer.from(hexImage.replace(/^data:image\/\w+;base64,/, ""),'binary');
 
@@ -210,7 +212,7 @@ router.post("/auth", (req, res) => {
 
 router.post("/generate", async (req, res) => {
     const url = "https://rwz4gyjmc2.execute-api.us-east-2.amazonaws.com/v2/znaawg0pynu908/runsync";
-    const jwt_token = "eyJraWQiOiJMZlAwZ3kzNEZ4QWRlXC82RHdjU0JcL3h6MlNVdkpVZzhsWmNteXJCU1kwNFk9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiIyMTBiNjU3MC0yMGMxLTcwZmEtMjcxYi02ZGQxZWVlMmM3MTMiLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0yLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMl82aTRBeDVpcXUiLCJjbGllbnRfaWQiOiI2OTQ2cjd1ZDZ1cGNhMzhmdG1hazM2NDlybCIsIm9yaWdpbl9qdGkiOiJhNTNlOWM1Zi03NDVkLTRlMjAtYjM5NC0zN2FkNDA3MGJmNjEiLCJldmVudF9pZCI6IjNiNjkyMjc4LTJkN2UtNDY1NS1hZGNhLTE0NTRlMThhZGI5YyIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiYXdzLmNvZ25pdG8uc2lnbmluLnVzZXIuYWRtaW4iLCJhdXRoX3RpbWUiOjE2OTIzMjE5MjYsImV4cCI6MTY5MjMyNTUyNSwiaWF0IjoxNjkyMzIxOTI2LCJqdGkiOiJkZGQ0YTJmOS0wNWRhLTQ3MzYtYjczMC00ZmFiNWYxY2ZlMzEiLCJ1c2VybmFtZSI6ImRhbmlsYSJ9.p4TifNErbbvbeiRQciGOrBIYDmovQly32w-J2sbWsNmvo9cb9BtAwPWoXbsiUukfHAKqbLpptNmvy5ZP737vvGWIPYE_O_lPAOPf8-UKxpxt7kx66tklf1Jvr20BvheQPlx1BWehbUUYVJCnjE9IjKWYaHcsuiMCCPWtrV-1Q9NVra76Ch441iuqB5PFxUSP_cDUUVlLmXKdsz649FhYn5F0fCxRjFiS9xvr9vA89N-_nnGv_J8oHszze_ku5swS3kKTvTYXsxzdqiNOdxdKnCJceISX4tu01XE_23UsQT10giySr5__ktgA6Re_hKdfWPUDDUyuutTFw6ch2SyJRA";
+    const jwt_token = "eyJraWQiOiJBRDAwMjRTeXBUakRvRnh1Zmt4NWFxN0dma3lkVWFnTXZyS1ZkTnE0NXEwPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyMTBiNjU3MC0yMGMxLTcwZmEtMjcxYi02ZGQxZWVlMmM3MTMiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiYmlydGhkYXRlIjoiMDJcLzE1XC8xOTk5IiwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLnVzLWVhc3QtMi5hbWF6b25hd3MuY29tXC91cy1lYXN0LTJfNmk0QXg1aXF1IiwicGhvbmVfbnVtYmVyX3ZlcmlmaWVkIjpmYWxzZSwiY29nbml0bzp1c2VybmFtZSI6ImRhbmlsYSIsImdpdmVuX25hbWUiOiJEYW5pZWwiLCJvcmlnaW5fanRpIjoiYjliZjM5NWYtYjY5Ny00YzBlLTk2ODQtZTlkNmFlZjJiOTliIiwiYXVkIjoiNjk0NnI3dWQ2dXBjYTM4ZnRtYWszNjQ5cmwiLCJldmVudF9pZCI6ImQ0ODczZWI4LTNjNDUtNGE1ZC1hMDE2LTA1Mzk1N2I3ZWNhMiIsInRva2VuX3VzZSI6ImlkIiwiYXV0aF90aW1lIjoxNjkyNjI5ODU2LCJwaG9uZV9udW1iZXIiOiIrNzE4MzA4NzAyMiIsImV4cCI6MTY5MjYzMzQ1NiwiaWF0IjoxNjkyNjI5ODU2LCJmYW1pbHlfbmFtZSI6IkF2c2hhbHVtb3YiLCJqdGkiOiI2OThlNDNmNi1iOTQ5LTQ0ZDAtYTM2OC1hZGEyNDU0MmJhY2QiLCJlbWFpbCI6ImF2c2hhbHVtb3YuZGFuaWVsQGdtYWlsLmNvbSJ9.LViW9vhd0V_0e5WyNFfqY1vc5W7n5V_DXX1nWJnYd_bIru7yLz7tbJCvvXVuzcXF23iZb3Z9zqBRkqeq-pjqL3bxGUMxjaELePtygU6ViuLlDEsOnT4d6Uz6egYYp8Lph0Ulpo8r3oVnmlxLtn_YOAQsHBRK9bCJgRceg2hDrmwQTb-_4bs-X_wiGH4Mu_3IR4AV6-tOt74aXT03-r1qJarHdFd62ZziyHMZVC4dp7JNCoDeVlCAUO0iMzWnyWpK200t45cVpCu2jfHgkGejRKIo1UYpdo38RlJln7G1e9A4dYY1C9tf09xfVVl7NRi8ScQA7LLWnerSp7jHdxkIkA";
     const body = {
         "input":{
         "prompt": "beautiful women, kneeling down on her knees, looking up",
@@ -234,9 +236,9 @@ router.post("/generate", async (req, res) => {
         "seed_resize_from_h": -1,
         "seed_resize_from_w": -1,
         "sampler_name": "Euler",
-        "batch_size": 3,
+        "batch_size": 1,
         "n_iter": 1,
-        "steps": 50,
+        "steps": 30,
         "cfg_scale": 7,
         "width": 512,
         "height": 512,

@@ -87,7 +87,7 @@ router.post("/upload/gen", (req, res) => {
     
     const params = {
         Bucket: 'vmagbucket',
-        Key : 'daniel/new_image2',
+        Key : 'danila/new_image2',
         Body : buff,
     }
 
@@ -103,32 +103,12 @@ router.post("/upload/gen", (req, res) => {
         });
     })
 
-    // let buf = Buffer.from(hexImage.replace(/^data:image\/\w+;base64,/, ""),'binary');
-
-    // const params = {
-    //     Bucket: 'vmagbucket',
-    //     Key: `daniel/${test}`,
-    //     Body: hexImage
-    // }
-
-    // S3.upload(params, (err, data) => {
-    //     if(err) {
-    //         console.log(err.message);
-    //         throw err;
-    //     }
-
-    //     res.send({
-    //         "status_code" : 200,
-    //         "response_data" : data
-    //     });
-    // })
 
 })
 
 router.post("/upload", (req, res) => {
     
     const S3 = new AWS.S3();
-    console.log(process.env.AWS_S3_ACCESS_KEY);
 
     AWS.config.update({
         accessKeyId: process.env.AWS_S3_ACCESS_KEY,
@@ -139,8 +119,7 @@ router.post("/upload", (req, res) => {
     const MAX_FILE_SIZE = 100000000000
 
 
-    // TODO: if @{img.size} is too large, then throw
-
+    // Checks for image size, and throws if its passes certain threshold
     let img = req.files.image;
     console.log(req.files.image.data);
     
@@ -152,28 +131,37 @@ router.post("/upload", (req, res) => {
             "response_data" : "File size too large"
         });
     } else {
+
+        
         const data = Buffer.from(req.files.image.data,'binary')
+        sharp(data)
+            .resize(512,512)
+            .toFormat('png')
+            .toBuffer()
+            .then((output) => {
+                const params = {
+                    Bucket: 'vmagbucket',
+                    Key: `danila/${req.files.image.name}`,
+                    Body: output
+                }
+        
+                S3.upload(params, (err, data) => {
+                    if(err) {
+                        console.log(err.message);
+                        throw err;
+                    }
+        
+                    res.send({
+                        "status_code" : 200,
+                        "response_data" : data
+                    });
+                })
+            })
 
         console.log(data.BYTES_PER_ELEMENT);
         console.log(img);
 
-        const params = {
-            Bucket: 'vmagbucket',
-            Key: `daniel/${req.files.image.name}`,
-            Body: data
-        }
-
-        S3.upload(params, (err, data) => {
-            if(err) {
-                console.log(err.message);
-                throw err;
-            }
-
-            res.send({
-                "status_code" : 200,
-                "response_data" : data
-            });
-        })
+        
     }
 
     
@@ -181,6 +169,11 @@ router.post("/upload", (req, res) => {
 
 router.post("/auth", async (req, res) => {
     const signUpUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
+
+    const username = req.body.username;
+    const password = req.body.password;
+
+    console.log(username,password);
 
     const signInHeaders = {
         'Content-Type': 'application/x-amz-json-1.1',
@@ -197,6 +190,7 @@ router.post("/auth", async (req, res) => {
     }
 
 
+
     const result = await fetch(signUpUrl, {
         method: "POST",
         headers: signInHeaders,
@@ -209,13 +203,15 @@ router.post("/auth", async (req, res) => {
             "status code" : 200,
             "data": data
         })
-    }))
+    })).catch(err => {
+        console.log(err);
+    })
 
 })
 
 router.post("/generate", async (req, res) => {
     const url = "https://rwz4gyjmc2.execute-api.us-east-2.amazonaws.com/v2/znaawg0pynu908/runsync";
-    const jwt_token = "eyJraWQiOiJBRDAwMjRTeXBUakRvRnh1Zmt4NWFxN0dma3lkVWFnTXZyS1ZkTnE0NXEwPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyMTBiNjU3MC0yMGMxLTcwZmEtMjcxYi02ZGQxZWVlMmM3MTMiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiYmlydGhkYXRlIjoiMDJcLzE1XC8xOTk5IiwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLnVzLWVhc3QtMi5hbWF6b25hd3MuY29tXC91cy1lYXN0LTJfNmk0QXg1aXF1IiwicGhvbmVfbnVtYmVyX3ZlcmlmaWVkIjpmYWxzZSwiY29nbml0bzp1c2VybmFtZSI6ImRhbmlsYSIsImdpdmVuX25hbWUiOiJEYW5pZWwiLCJvcmlnaW5fanRpIjoiODI5ZGRhNmEtN2YwNy00Mzk2LTk1NjEtOTFiNGI5Yjc2M2IzIiwiYXVkIjoiNjk0NnI3dWQ2dXBjYTM4ZnRtYWszNjQ5cmwiLCJldmVudF9pZCI6IjZmN2M5NjlkLTVjODAtNDY4ZS04NWRiLWYwNDk1ODBiMDdkMyIsInRva2VuX3VzZSI6ImlkIiwiYXV0aF90aW1lIjoxNjkyODM2ODM4LCJwaG9uZV9udW1iZXIiOiIrNzE4MzA4NzAyMiIsImV4cCI6MTY5Mjg0MDQzOCwiaWF0IjoxNjkyODM2ODM4LCJmYW1pbHlfbmFtZSI6IkF2c2hhbHVtb3YiLCJqdGkiOiJkYzk1NjFjNy1jN2Q1LTQyODUtYmJiZS05MTI2MGI2ZTJmYTAiLCJlbWFpbCI6ImF2c2hhbHVtb3YuZGFuaWVsQGdtYWlsLmNvbSJ9.FY35hgkJaJXQybP9zN4LES1DLqteRKIonzs3Ob-g56QkoLhHdg1CN-7hRDmFwJhjGtmrn0rkT-O7FPI6nR-4C938qXA3-uWBTpEkCdS40vw9KchRCYD53nQU4kFh9hQnuofH0NzMen9oyBjDKOfpwJst6pyJHapXlWm-vMnt6bopVJsMlQ2dJl9zFl2smbcJgYp9QHzvbTIXhYKoIXqwJ1G5qfo6_KGa23CwheBA90M2hSlNHzXZBESb2gYKpLgS_poCp2ERR1N7xilrPDMWGx69kzfjDondS5ymkUCQf0MON9uWkIs6uiC9WSoDa88grl3tIN3hc7fcBmM6Nx9FrQ";
+    const jwt_token = "eyJraWQiOiJBRDAwMjRTeXBUakRvRnh1Zmt4NWFxN0dma3lkVWFnTXZyS1ZkTnE0NXEwPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyMTBiNjU3MC0yMGMxLTcwZmEtMjcxYi02ZGQxZWVlMmM3MTMiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiYmlydGhkYXRlIjoiMDJcLzE1XC8xOTk5IiwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLnVzLWVhc3QtMi5hbWF6b25hd3MuY29tXC91cy1lYXN0LTJfNmk0QXg1aXF1IiwicGhvbmVfbnVtYmVyX3ZlcmlmaWVkIjpmYWxzZSwiY29nbml0bzp1c2VybmFtZSI6ImRhbmlsYSIsImdpdmVuX25hbWUiOiJEYW5pZWwiLCJvcmlnaW5fanRpIjoiOWY0ZWIzZjUtMmY4Mi00NDRjLTlhYjctNTk4YjdiMDNjYjAxIiwiYXVkIjoiNjk0NnI3dWQ2dXBjYTM4ZnRtYWszNjQ5cmwiLCJldmVudF9pZCI6ImFhNjQ1OThhLWQxMjMtNDc5Yi04ODEyLTYwODY2MzJmODlhNSIsInRva2VuX3VzZSI6ImlkIiwiYXV0aF90aW1lIjoxNjkyOTEwMjg2LCJwaG9uZV9udW1iZXIiOiIrNzE4MzA4NzAyMiIsImV4cCI6MTY5MjkxMzg4NiwiaWF0IjoxNjkyOTEwMjg2LCJmYW1pbHlfbmFtZSI6IkF2c2hhbHVtb3YiLCJqdGkiOiIxNjliZDQ2OS1mNjk2LTQzZTAtYjIwMC00NTdmZTdhYmU4MGMiLCJlbWFpbCI6ImF2c2hhbHVtb3YuZGFuaWVsQGdtYWlsLmNvbSJ9.V3pQkXuBcid39SurQj0IKi_a98cuA9jpbCU6B0jI8G-Y3vdmUDFY7ce4D2kQO7dUsTvnuM_TY8QxJEs32trPhtvs89Bd74gr_1NOmTRcjR23kjRimMIL2LNrpKiV_Y0uLFGbbn_4G9t-VwZRV3wgrJCDoTMrCQ5IBFo4RuQ0sLzgdhdTRxvZfYeLfpIn3PX2rbT7VFW23Fugj5C23H9AvsQOsFBm3SznsIgXuavqBnjBBEvG0aoNNuiIDft9m86_1ELwIzD-kcPyP_hu72zZH4wkyn_jTOpaisWIT5heTRMLQ6CX3jnT4E2rjhA2MoDYS4b570BzmUji7JMnPhgLsg";
     const body = {
         "input":{
         "prompt": "beautiful women, kneeling down on her knees, looking up",

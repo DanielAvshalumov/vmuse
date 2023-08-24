@@ -1,8 +1,17 @@
 import { AppBar, Toolbar, Button, Box, Typography } from "@mui/material"
 import { useNavigate } from "react-router-dom";
+import Gateway from "../service/Gateway";
+
 const NavBar = () => {
 
     const nav = useNavigate();
+
+    const signIn = async () => {
+        let result = await Gateway.authenticate().then( (req, res) => {
+            console.log(res);
+        })
+        console.log(result)
+    }
 
     const navProfile = () => {
         nav("/profile");
@@ -26,7 +35,7 @@ const NavBar = () => {
                             <Button  sx={{ marginLeft:"50px", color:"white" }} onClick={navAdvanced}>Advanced</Button>
                             <Button  sx={{ marginLeft:"50px", color:"white"}} onClick={navProfile}>Train</Button>
 
-                            <Button variant="contained" sx={{ marginLeft: "750px" }}>Sign Out</Button>
+                            <Button variant="contained" sx={{ marginLeft: "750px" }} onClick={signIn} >Sign Out</Button>
                             <Button variant="standard" sx={{ color: "white" }}>Sign Up</Button>
                         </Box>
                     </Toolbar>

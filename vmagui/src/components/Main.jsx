@@ -6,6 +6,7 @@ import Gateway from "../service/Gateway"
 import FileService from "../service/FileService";
 import Profile from './Profile';
 import Dashboard from './Dashboard';
+import Login from './Login';
 
 const Main = () => {
 

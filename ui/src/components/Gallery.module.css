@@ -1,0 +1,64 @@
+.bgGradientImgIcon,
+.bgGradientImgIcon1 {
+  position: absolute;
+  top: 0;
+  object-fit: cover;
+}
+.bgGradientImgIcon {
+  left: 0;
+  width: 165.95rem;
+  height: 165.95rem;
+}
+.bgGradientImgIcon1 {
+  left: 22.13rem;
+  width: 77.88rem;
+  height: 62.38rem;
+}
+.galleryIcon {
+  top: 18.88rem;
+  left: 11.88rem;
+  width: 76.25rem;
+  height: 37.25rem;
+}
+.bttn,
+.galleryIcon,
+.text {
+  position: absolute;
+}
+.text {
+  top: calc(50% - 11.5px);
+  left: calc(50% - 120px);
+  line-height: 100%;
+  font-weight: 600;
+}
+.bttn {
+  top: 61.38rem;
+  right: 41.5rem;
+  border-radius: 10px;
+  background: linear-gradient(225deg, #18c8ff, #933ffe);
+  width: 17rem;
+  height: 6.56rem;
+  overflow: hidden;
+}
+.communityGallery {
+  position: absolute;
+  top: calc(50% - 502px);
+  left: calc(50% - 506px);
+  font-size: 5.31rem;
+  line-height: 130%;
+  font-weight: 900;
+  display: inline-block;
+  width: 61.5rem;
+  height: 4.94rem;
+}
+.gallery {
+  position: relative;
+  background-color: #120d16;
+  width: 100%;
+  height: 75rem;
+  overflow: hidden;
+  text-align: center;
+  font-size: 1.88rem;
+  color: #fff;
+  font-family: Inter;
+}

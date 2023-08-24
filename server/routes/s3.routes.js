@@ -66,13 +66,17 @@ router.get("/album", (req, res) => {
 
 router.post("/upload/gen", (req, res) => {
 
-    AWS.config.update({
+    // AWS.config.update({
+    //     accessKeyId: process.env.AWS_S3_ACCESS_KEY,
+    //     secretAcceskey: process.env.AWS_S3_SECRET_KEY,
+    //     region: "us-east-2"
+    // });
+
+    const S3 = new AWS.S3({
         accessKeyId: process.env.AWS_S3_ACCESS_KEY,
         secretAcceskey: process.env.AWS_S3_SECRET_KEY,
         region: "us-east-2"
     });
-
-    const S3 = new AWS.S3();
 
     console.log('hey')
 
@@ -83,7 +87,7 @@ router.post("/upload/gen", (req, res) => {
     
     const params = {
         Bucket: 'vmagbucket',
-        Key : 'daniel/new_image',
+        Key : 'daniel/new_image2',
         Body : buff,
     }
 
@@ -175,7 +179,7 @@ router.post("/upload", (req, res) => {
     
 })
 
-router.post("/auth", (req, res) => {
+router.post("/auth", async (req, res) => {
     const signUpUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
 
     const signInHeaders = {
@@ -192,27 +196,26 @@ router.post("/auth", (req, res) => {
         }
     }
 
-    let sendRes
 
-    const result = fetch(signUpUrl, {
+    const result = await fetch(signUpUrl, {
         method: "POST",
         headers: signInHeaders,
-        body: signInBody
-    }).then(data => {
-        console.log(data);
+        body: JSON.stringify(signInBody)
+    }).then(res => {
+        return res.json()
+    }).then(( data => {
+        console.log(data)
         res.send({
             "status code" : 200,
-            "data": data.json()
+            "data": data
         })
-    })
+    }))
 
-    console.log(sendRes);
-    console.log(result);
 })
 
 router.post("/generate", async (req, res) => {
     const url = "https://rwz4gyjmc2.execute-api.us-east-2.amazonaws.com/v2/znaawg0pynu908/runsync";
-    const jwt_token = "eyJraWQiOiJBRDAwMjRTeXBUakRvRnh1Zmt4NWFxN0dma3lkVWFnTXZyS1ZkTnE0NXEwPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyMTBiNjU3MC0yMGMxLTcwZmEtMjcxYi02ZGQxZWVlMmM3MTMiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiYmlydGhkYXRlIjoiMDJcLzE1XC8xOTk5IiwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLnVzLWVhc3QtMi5hbWF6b25hd3MuY29tXC91cy1lYXN0LTJfNmk0QXg1aXF1IiwicGhvbmVfbnVtYmVyX3ZlcmlmaWVkIjpmYWxzZSwiY29nbml0bzp1c2VybmFtZSI6ImRhbmlsYSIsImdpdmVuX25hbWUiOiJEYW5pZWwiLCJvcmlnaW5fanRpIjoiYjliZjM5NWYtYjY5Ny00YzBlLTk2ODQtZTlkNmFlZjJiOTliIiwiYXVkIjoiNjk0NnI3dWQ2dXBjYTM4ZnRtYWszNjQ5cmwiLCJldmVudF9pZCI6ImQ0ODczZWI4LTNjNDUtNGE1ZC1hMDE2LTA1Mzk1N2I3ZWNhMiIsInRva2VuX3VzZSI6ImlkIiwiYXV0aF90aW1lIjoxNjkyNjI5ODU2LCJwaG9uZV9udW1iZXIiOiIrNzE4MzA4NzAyMiIsImV4cCI6MTY5MjYzMzQ1NiwiaWF0IjoxNjkyNjI5ODU2LCJmYW1pbHlfbmFtZSI6IkF2c2hhbHVtb3YiLCJqdGkiOiI2OThlNDNmNi1iOTQ5LTQ0ZDAtYTM2OC1hZGEyNDU0MmJhY2QiLCJlbWFpbCI6ImF2c2hhbHVtb3YuZGFuaWVsQGdtYWlsLmNvbSJ9.LViW9vhd0V_0e5WyNFfqY1vc5W7n5V_DXX1nWJnYd_bIru7yLz7tbJCvvXVuzcXF23iZb3Z9zqBRkqeq-pjqL3bxGUMxjaELePtygU6ViuLlDEsOnT4d6Uz6egYYp8Lph0Ulpo8r3oVnmlxLtn_YOAQsHBRK9bCJgRceg2hDrmwQTb-_4bs-X_wiGH4Mu_3IR4AV6-tOt74aXT03-r1qJarHdFd62ZziyHMZVC4dp7JNCoDeVlCAUO0iMzWnyWpK200t45cVpCu2jfHgkGejRKIo1UYpdo38RlJln7G1e9A4dYY1C9tf09xfVVl7NRi8ScQA7LLWnerSp7jHdxkIkA";
+    const jwt_token = "eyJraWQiOiJBRDAwMjRTeXBUakRvRnh1Zmt4NWFxN0dma3lkVWFnTXZyS1ZkTnE0NXEwPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyMTBiNjU3MC0yMGMxLTcwZmEtMjcxYi02ZGQxZWVlMmM3MTMiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiYmlydGhkYXRlIjoiMDJcLzE1XC8xOTk5IiwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLnVzLWVhc3QtMi5hbWF6b25hd3MuY29tXC91cy1lYXN0LTJfNmk0QXg1aXF1IiwicGhvbmVfbnVtYmVyX3ZlcmlmaWVkIjpmYWxzZSwiY29nbml0bzp1c2VybmFtZSI6ImRhbmlsYSIsImdpdmVuX25hbWUiOiJEYW5pZWwiLCJvcmlnaW5fanRpIjoiODI5ZGRhNmEtN2YwNy00Mzk2LTk1NjEtOTFiNGI5Yjc2M2IzIiwiYXVkIjoiNjk0NnI3dWQ2dXBjYTM4ZnRtYWszNjQ5cmwiLCJldmVudF9pZCI6IjZmN2M5NjlkLTVjODAtNDY4ZS04NWRiLWYwNDk1ODBiMDdkMyIsInRva2VuX3VzZSI6ImlkIiwiYXV0aF90aW1lIjoxNjkyODM2ODM4LCJwaG9uZV9udW1iZXIiOiIrNzE4MzA4NzAyMiIsImV4cCI6MTY5Mjg0MDQzOCwiaWF0IjoxNjkyODM2ODM4LCJmYW1pbHlfbmFtZSI6IkF2c2hhbHVtb3YiLCJqdGkiOiJkYzk1NjFjNy1jN2Q1LTQyODUtYmJiZS05MTI2MGI2ZTJmYTAiLCJlbWFpbCI6ImF2c2hhbHVtb3YuZGFuaWVsQGdtYWlsLmNvbSJ9.FY35hgkJaJXQybP9zN4LES1DLqteRKIonzs3Ob-g56QkoLhHdg1CN-7hRDmFwJhjGtmrn0rkT-O7FPI6nR-4C938qXA3-uWBTpEkCdS40vw9KchRCYD53nQU4kFh9hQnuofH0NzMen9oyBjDKOfpwJst6pyJHapXlWm-vMnt6bopVJsMlQ2dJl9zFl2smbcJgYp9QHzvbTIXhYKoIXqwJ1G5qfo6_KGa23CwheBA90M2hSlNHzXZBESb2gYKpLgS_poCp2ERR1N7xilrPDMWGx69kzfjDondS5ymkUCQf0MON9uWkIs6uiC9WSoDa88grl3tIN3hc7fcBmM6Nx9FrQ";
     const body = {
         "input":{
         "prompt": "beautiful women, kneeling down on her knees, looking up",

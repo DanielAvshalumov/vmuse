@@ -205,6 +205,7 @@ router.post("/auth", async (req, res) => {
                 "status code" : 401
             })
         } else {
+            res.setHeader('Set-Cookie', [])
             res.send({
                 "status code" : 200,
                 "data": data

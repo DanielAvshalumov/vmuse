@@ -168,6 +168,7 @@ router.post("/upload", (req, res) => {
 })
 
 router.post("/auth", async (req, res) => {
+
     const signUpUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
 
     const username = req.body.username;
@@ -198,18 +199,21 @@ router.post("/auth", async (req, res) => {
     }).then(res => {
         return res.json()
     }).then(( data => {
-        console.log(data)
-        res.send({
-            "status code" : 200,
-            "data": data
-        })
-    })).catch(err => {
-        console.log("erorr found")
-        console.log(err);
-        res.send({
-            "status code" : 401
-        })
-    })
+        console.log(data.AuthenticationResult)
+        if(typeof (data.AuthenticationResult) === 'undefined') {
+            res.send({
+                "status code" : 401
+            })
+        } else {
+            res.send({
+                "status code" : 200,
+                "data": data
+            })
+        }
+        return data;
+    }));
+
+    console.log("res",result);
 
 })
 

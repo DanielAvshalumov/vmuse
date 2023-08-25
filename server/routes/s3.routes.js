@@ -183,8 +183,8 @@ router.post("/auth", async (req, res) => {
         "AuthFlow": "USER_PASSWORD_AUTH",
         "ClientId": "6946r7ud6upca38ftmak3649rl",
         "AuthParameters": {
-            "USERNAME": "Danila",
-            "PASSWORD": "Mymom@666",
+            "USERNAME": `${username}`,
+            "PASSWORD": `${password}`,
             "SECRET_HASH": "srIihqeBiw6QfIiYTptn1PfzbcdYR55ZM9hkL2c4geY="
         }
     }
@@ -204,7 +204,11 @@ router.post("/auth", async (req, res) => {
             "data": data
         })
     })).catch(err => {
+        console.log("erorr found")
         console.log(err);
+        res.send({
+            "status code" : 401
+        })
     })
 
 })

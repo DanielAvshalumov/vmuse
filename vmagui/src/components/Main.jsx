@@ -74,19 +74,21 @@ const Main = () => {
         "modelKey" : process.env.MODEL_KEY,
         "modelInputs" : modelInputs
     }
-
     
     // Functions
     const handleRequest = async () => {
         setLoading(true);
+
         const res = await Gateway.generate(modelInputs).then(response => {
             console.log(response);
             let base64Image = response.data.data;
             console.log(base64Image);
-            setResImages(base64Image)
+            setResImages(base64Image);
         });
+
         setLoading(false);
-        console.log(resimages)
+        
+        console.log(resimages);
     }
 
     // Side Effects

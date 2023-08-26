@@ -2,6 +2,7 @@ import { FormControl, Grid, InputLabel, MenuItem, Paper, Select, Typography, Inp
 import {useState, useEffect} from 'react'
 import ProfilePicture from "../00003-898910079.png"
 import FileService from "../service/FileService";
+import Gateway from "../service/Gateway";
 
 const Profile = ({ setLoading, loading }) => {
 

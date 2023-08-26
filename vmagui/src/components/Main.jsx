@@ -8,7 +8,7 @@ import Profile from './Profile';
 import Dashboard from './Dashboard';
 import Login from './Login';
 
-const Main = () => {
+const Main = ({ token }) => {
 
 
     const [resimages, setResImages] = useState([]);
@@ -21,6 +21,7 @@ const Main = () => {
     let modelKey = "";
 
     let modelInputs = {
+        jwt: token,
         "input":{
         "prompt": prompt,
         "negative_prompt": "",

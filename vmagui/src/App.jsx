@@ -8,13 +8,14 @@ function App() {
 
   const [username, setUserName] = useState("")
   const [password, setPassword] = useState("")
+  const [token, setToken] = useState("");
 
   return (
     <>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Login username={username} password={password} setUserName={setUserName} setPassword={setPassword}/>} />
-          <Route index path="/*" element = {<Main />} />
+          <Route path="/" element={<Login username={username} password={password} setUserName={setUserName} setPassword={setPassword} setToken={setToken}/>} />
+          <Route index path="/*" element = {<Main token={token}/>} />
         </Routes>
       
       </BrowserRouter>

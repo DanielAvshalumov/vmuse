@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Gateway from "../service/Gateway";
 import { useNavigate } from "react-router-dom";
 
-const Login = ( {username, password, setUserName, setPassword}) => {
+const Login = ( {username, password, setUserName, setPassword, setToken}) => {
 
     const [error,setError] = useState("");
 
@@ -11,16 +11,20 @@ const Login = ( {username, password, setUserName, setPassword}) => {
 
     const signIn = async () => {
         let result = await Gateway.authenticate({username:username, password:password}).then(res => {
-            const statusCode = res.data['status code'];
+            const statusCode = res.status
+            console.log(res.status)
             if(statusCode === 401) {
                 setError("Authentication Failed");
             } else if(statusCode === 200) {
+                console.log(res.data.token);
+                setToken(res.data.token);
                 nav("/profile");
             }
         }).catch(err => {
+            console.log('failed')
             console.log(err);
         })
-        console.log(result)
+        console.log("res",result)
     }
 
     useEffect(() => {

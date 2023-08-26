@@ -1,0 +1,1 @@
+run unsupported extentions thorugh api (automatic1111)

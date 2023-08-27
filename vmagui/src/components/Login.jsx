@@ -18,10 +18,12 @@ const Login = ( {username, password, setUserName, setPassword, setToken}) => {
             } else if(statusCode === 200) {
                 console.log(res.data.token);
                 setToken(res.data.token);
+                // let setSession = Gateway.setSesh();
                 nav("/profile");
             }
         }).catch(err => {
-            console.log('failed')
+            console.log('failed');
+            setError("Authentication Failed");
             console.log(err);
         })
         console.log("res",result)

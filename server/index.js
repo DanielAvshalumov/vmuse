@@ -5,21 +5,26 @@ import cookieParser from 'cookie-parser';
 import fileUpload from 'express-fileupload';
 import routes from "./routes/s3.routes.js";
 import cors from "cors";
+import connect from 'connect-dynamodb';
 import {} from 'dotenv/config.js'
 
 const app = express();
 
-app.use(cors());
 app.use(session({
-    'secret': '343ji43j4n3jn4jk3n',
+    secret: '343ji43j4n3jn4jk3n',
     resave: false,
-    saveUninitialized: true
+    saveUninitialized: true,
 }))
+app.use(cors({
+    origin: 'http://localhost:5173',
+    methods: ['POST', 'PUT', 'GET', 'OPTIONS', 'HEAD'],
+    credentials: true
+}));
 app.use(cookieParser());
 app.use(fileUpload());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
-app.use("/", routes);
+app.use(routes);
 
 
 

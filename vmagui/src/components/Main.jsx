@@ -20,8 +20,9 @@ const Main = ({ token }) => {
     let apiKey = "";
     let modelKey = "";
 
-    let modelInputs = {
+    let DAO = {
         jwt: token,
+        body:{
         "input":{
         "prompt": prompt,
         "negative_prompt": "",
@@ -44,7 +45,7 @@ const Main = ({ token }) => {
         "seed_resize_from_h": -1,
         "seed_resize_from_w": -1,
         "sampler_name": "Euler",
-        "batch_size": 1,
+        "batch_size": batch,
         "n_iter": 1,
         "steps": steps,
         "cfg_scale": 7,
@@ -67,20 +68,14 @@ const Main = ({ token }) => {
         "script_name": "",
         "send_images": true,
         "save_images": false,
-        "alwayson_scripts": {}
+        "alwayson_scripts": {}}
       }}
-
-    let inputJSON = {
-        "apiKey" : process.env.API_KEY,
-        "modelKey" : process.env.MODEL_KEY,
-        "modelInputs" : modelInputs
-    }
     
     // Functions
     const handleRequest = async () => {
         setLoading(true);
 
-        const res = await Gateway.generate(modelInputs).then(response => {
+        const res = await Gateway.generate(DAO).then(response => {
             console.log(response);
             let base64Image = response.data.data;
             console.log(base64Image);
@@ -88,6 +83,8 @@ const Main = ({ token }) => {
         });
 
         setLoading(false);
+
+        // const memes = await Gateway.getCredentials();
         
         console.log(resimages);
     }
@@ -98,7 +95,7 @@ const Main = ({ token }) => {
     },[resimages]);
 
     useEffect(() => {
-        console.log(modelInputs);
+        console.log(DAO);
     },[prompt,steps,batch]);
 
     // Dom Elements

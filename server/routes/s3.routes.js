@@ -99,7 +99,7 @@ router.post("/upload/gen", (req, res) => {
 
 })
 
-router.post("/upload", (req, res) => {
+router.post("/upload", async (req, res) => {
     
     const S3 = new AWS.S3();
 
@@ -110,12 +110,12 @@ router.post("/upload", (req, res) => {
     });
 
     const MAX_FILE_SIZE = 100000000000
-
+    let user = req.session.user
 
     // Checks for image size, and throws if its passes certain threshold
     let img = req.files.image;
     console.log(req.files.image.data);
-    
+    console.log(req.session, req.session.id);
 
     if(img.size > MAX_FILE_SIZE) {
         console.log("File size too large");
@@ -134,7 +134,7 @@ router.post("/upload", (req, res) => {
             .then((output) => {
                 const params = {
                     Bucket: 'vmagbucket',
-                    Key: `danila/${req.files.image.name}`,
+                    Key: `${user.toLowerCase()}/${req.files.image.name}`,
                     Body: output
                 }
         
@@ -160,20 +160,9 @@ router.post("/upload", (req, res) => {
     
 })
 
-router.get('/set-sesh',(req, res) => {
-    req.session.user = 'that bitch'
-    res.send('We did it')
-})
-
-router.get('get-sesh', (req, res) => {
-    console.log("session info", req.session.user)
-    res.send('OK')
-})
-
-
 router.post("/generate", async (req, res) => {
     console.log("looking for token",req.body.data.jwt)
-    console.log("session data:", req.session.user)
+    console.log("session data:", req.session.user, req.session.id)
     const url = "https://rwz4gyjmc2.execute-api.us-east-2.amazonaws.com/v2/znaawg0pynu908/runsync";
     const jwt_token = req.body.data.jwt;
     const data = req.body.data.body;
@@ -209,51 +198,6 @@ router.get('/get',function(req, res){
     res.send(req.session.user);
 
     });
-
-router.post("/auth", async (req, res) => {
-
-    const signUpUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
-
-    const username = req.body.username;
-    const password = req.body.password;
-
-    req.session.user = username;
-
-    console.log(req.session);
-    const signInHeaders = {
-        'Content-Type': 'application/x-amz-json-1.1',
-        'X-Amz-Target': 'AWSCognitoIdentityProviderService.InitiateAuth',
-    }
-
-    const signInBody = {
-        "AuthFlow": "USER_PASSWORD_AUTH",
-        "ClientId": "6946r7ud6upca38ftmak3649rl",
-        "AuthParameters": {
-            "USERNAME": `${username}`,
-            "PASSWORD": `${password}`,
-            "SECRET_HASH": "srIihqeBiw6QfIiYTptn1PfzbcdYR55ZM9hkL2c4geY="
-        }
-    }
-
-    const result = await fetch(signUpUrl, {
-        method: "POST",
-        headers: signInHeaders,
-        body: JSON.stringify(signInBody),
-    }).then(res => {
-        return res.json()
-    }).then(( data => {
-        console.log(!data.AuthenticationResult)
-        if(typeof (data.AuthenticationResult) === 'undefined') {
-            res.status(401);
-        } else {
-            res.status(200).send({token: data.AuthenticationResult['IdToken'] })
-        }
-        return data;
-    }));
-
-    console.log(result)
-
-})
 
 
 

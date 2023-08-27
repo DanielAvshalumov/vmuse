@@ -3,7 +3,8 @@ import session from 'express-session';
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 import fileUpload from 'express-fileupload';
-import routes from "./routes/s3.routes.js";
+import S3Routes from "./routes/s3.routes.js";
+import CognitoRoutes from "./routes/cognito.routes.js"
 import cors from "cors";
 import connect from 'connect-dynamodb';
 import {} from 'dotenv/config.js'
@@ -24,7 +25,8 @@ app.use(cookieParser());
 app.use(fileUpload());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
-app.use(routes);
+app.use('/cognito',CognitoRoutes);
+app.use('/s3',S3Routes);
 
 
 

@@ -15,6 +15,7 @@ const Main = ({ token }) => {
     const [prompt, setPrompt] = useState("");
     const [steps, setSteps] = useState(26);
     const [batch, setBatch] = useState(1);
+    const [cfg, setCfg] = useState(7)
     const [loading, setLoading] = useState(false);
 
     let apiKey = "";
@@ -25,7 +26,7 @@ const Main = ({ token }) => {
         body:{
         "input":{
         "prompt": prompt,
-        "negative_prompt": "",
+        "negative_prompt": "blurry, logo, watermark, signature, cropped, out of frame, worst quality, low quality, jpeg artifacts, poorly lit, overexposed, underexposed, glitch, error, out of focus, (semi-realistic, cgi, 3d, render, sketch, cartoon, drawing, digital art, anime, manga:1.3), amateur, (poorly drawn hands, poorly drawn face:1.2), deformed iris, deformed pupils, morbid, duplicate, mutilated, extra fingers, mutated hands, poorly drawn eyes, mutation, deformed, dehydrated, bad anatomy, bad proportions, extra limbs, cloned face, disfigured, gross proportions, malformed limbs, missing arms, missing legs, extra arms, extra legs, fused fingers, too many fingers, long neck, incoherent",
         "enable_hr": false,
         "denoising_strength": 0,
         "firstphase_width": 0,
@@ -48,7 +49,7 @@ const Main = ({ token }) => {
         "batch_size": batch,
         "n_iter": 1,
         "steps": steps,
-        "cfg_scale": 7,
+        "cfg_scale": cfg,
         "width": 512,
         "height": 512,
         "restore_faces": false,
@@ -83,8 +84,6 @@ const Main = ({ token }) => {
         });
 
         setLoading(false);
-
-        // const memes = await Gateway.getCredentials();
         
         console.log(resimages);
     }
@@ -96,7 +95,7 @@ const Main = ({ token }) => {
 
     useEffect(() => {
         console.log(DAO);
-    },[prompt,steps,batch]);
+    },[prompt,steps,batch,cfg]);
 
     // Dom Elements
     
@@ -110,7 +109,8 @@ const Main = ({ token }) => {
                         setLoading={setLoading}
                         setBatch={setBatch} 
                         setSteps={setSteps} 
-                        setPrompt={setPrompt} 
+                        setPrompt={setPrompt}
+                        setCfg={setCfg} 
                         resimages={resimages}
                         handleRequest={handleRequest}/>} 
                     />

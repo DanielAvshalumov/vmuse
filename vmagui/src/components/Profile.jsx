@@ -33,6 +33,7 @@ const Profile = ({ setLoading, loading }) => {
             setLibrary(data.data.response_data);
         })
         setLoading(false);
+        console.log('cookie:',document.cookie);
     }
 
     useEffect(() => {

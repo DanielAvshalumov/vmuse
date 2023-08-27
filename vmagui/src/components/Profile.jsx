@@ -14,10 +14,11 @@ const Profile = ({ setLoading, loading }) => {
     }
 
     const handleImageUpload = async () => {
+        let count = 0
         for(let i = 0; i < files.length; i++) {
             let formData = new FormData();
-            console.log(files[0])
-            formData.append("image",files[i]);
+            console.log(files[i])
+            formData.append("image",files[i],`customeName${count}`);
             const res = await FileService.uploadImageS3(formData).then(response => {
                 console.log(response);
             }).catch(err => {

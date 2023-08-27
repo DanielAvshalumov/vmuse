@@ -13,7 +13,11 @@ const NavBar = () => {
         console.log(result)
     }
 
-    const logout = () => {
+    const set = () => {
+        let res = Gateway.setSesh();
+    }
+
+    const get = () => {
         let res = Gateway.getCredentials();
         console.log("get creds")
     }
@@ -39,8 +43,8 @@ const NavBar = () => {
                             <Button  sx={{ marginLeft:"50px", color:"white" }} onClick={navAdvanced}>Advanced</Button>
                             <Button  sx={{ marginLeft:"50px", color:"white"}} onClick={navProfile}>Train</Button>
 
-                            <Button variant="contained" sx={{ marginLeft: "750px" }} onClick={logout} >Sign Out</Button>
-                            <Button variant="standard" sx={{ color: "white" }}>Sign Up</Button>
+                            <Button variant="contained" sx={{ marginLeft: "750px" }} onClick={set} >Sign Out</Button>
+                            <Button variant="standard" sx={{ color: "white" }} onClick={get}>Sign Up</Button>
                         </Box>
                     </Toolbar>
                 </AppBar>

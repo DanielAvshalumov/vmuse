@@ -1,6 +1,7 @@
 import express from "express";
 import AWS from 'aws-sdk';
-import sharp from "sharp"
+import sharp from "sharp";
+import { v4 as uuidv4 } from 'uuid'
 
 const router = express.Router();
 
@@ -21,6 +22,7 @@ router.get("/album", (req, res) => {
             'user_id': {'N':'0'}
         }
     }
+
     let result = ddb.getItem(params, (err, data) => {
         if(err) {
             console.log(err, err.stack);
@@ -38,7 +40,8 @@ router.get("/album", (req, res) => {
         .then(data => {
             let keyList = data.Contents.map(item => item.Key);
             keyList.forEach(key => {
-                if(key.includes(`${userName}/`)){
+                if(key.includes(`${userName}/`) && key !== `${userName}/`){
+                    console.log(key)
                     let signedUrl = S3.getSignedUrl('getObject', {
                         Bucket: 'vmagbucket',
                         Key: `${key}`,
@@ -68,7 +71,7 @@ router.post("/upload/gen", (req, res) => {
         region: "us-east-2"
     });
 
-    console.log('hey')
+    const uuid = uuidv4();
 
     let image = req.body.image_data;
     let buff = Buffer.from(image,'base64');
@@ -77,7 +80,7 @@ router.post("/upload/gen", (req, res) => {
     
     const params = {
         Bucket: 'vmagbucket',
-        Key : 'danila/new_image2',
+        Key : `danila/${uuid}`,
         Body : buff,
     }
 
@@ -157,59 +160,24 @@ router.post("/upload", (req, res) => {
     
 })
 
+router.get('/set-sesh',(req, res) => {
+    req.session.user = 'that bitch'
+    res.send('We did it')
+})
+
+router.get('get-sesh', (req, res) => {
+    console.log("session info", req.session.user)
+    res.send('OK')
+})
+
 
 router.post("/generate", async (req, res) => {
     console.log("looking for token",req.body.data.jwt)
+    console.log("session data:", req.session.user)
     const url = "https://rwz4gyjmc2.execute-api.us-east-2.amazonaws.com/v2/znaawg0pynu908/runsync";
     const jwt_token = req.body.data.jwt;
-    const body = {
-        "input":{
-        "prompt": "beautiful women, kneeling down on her knees, looking up",
-        "negative_prompt": "",
-        "enable_hr": false,
-        "denoising_strength": 0,
-        "firstphase_width": 0,
-        "firstphase_height": 0,
-        "hr_scale": 2,
-        "hr_upscaler": "",
-        "hr_second_pass_steps": 0,
-        "hr_resize_x": 0,
-        "hr_resize_y": 0,
-        "hr_sampler_name": "",
-        "hr_prompt": "",
-        "hr_negative_prompt": "",
-        "styles": [""],
-        "seed": -1,
-        "subseed": -1,
-        "subseed_strength": 0,
-        "seed_resize_from_h": -1,
-        "seed_resize_from_w": -1,
-        "sampler_name": "Euler",
-        "batch_size": 1,
-        "n_iter": 1,
-        "steps": 30,
-        "cfg_scale": 7,
-        "width": 512,
-        "height": 512,
-        "restore_faces": false,
-        "tiling": false,
-        "do_not_save_samples": false,
-        "do_not_save_grid": false,
-        "eta": 0,
-        "s_min_uncond": 0,
-        "s_churn": 0,
-        "s_tmax": 0,
-        "s_tmin": 0,
-        "s_noise": 1,
-        "override_settings": {},
-        "override_settings_restore_afterwards": false,
-        "script_args": [],
-        "sampler_index": "Euler",
-        "script_name": "",
-        "send_images": true,
-        "save_images": false,
-        "alwayson_scripts": {}
-      }};
+    const data = req.body.data.body;
+    
     const headers = {
         "accept": "application/json",
         "Auth": `Bearer ${jwt_token}`,
@@ -219,17 +187,28 @@ router.post("/generate", async (req, res) => {
     const result = await fetch(url,{
         method: 'POST',
         headers: headers,
-        body: JSON.stringify(body)
+        body: JSON.stringify(data)
     }).then(res => res.json())
     .then(data => {
-        console.log(data)
+        console.log("data",data)
         console.log("jwt",jwt_token)
         res.send({"status":"200","data":data.output.images});
     }).catch(err => {
         console.log(err);
     })
-    console.log(result);
+    console.log("results",result);
 })
+
+router.get('/set',function(req, res){
+    req.session.user = { name:'Chetan' };
+    res.send('Session set');
+    });
+    
+router.get('/get',function(req, res){
+    console.log(req.session.user);
+    res.send(req.session.user);
+
+    });
 
 router.post("/auth", async (req, res) => {
 
@@ -238,13 +217,14 @@ router.post("/auth", async (req, res) => {
     const username = req.body.username;
     const password = req.body.password;
 
+    req.session.user = username;
 
-    console.log(username,password);
-
+    console.log(req.session);
     const signInHeaders = {
         'Content-Type': 'application/x-amz-json-1.1',
         'X-Amz-Target': 'AWSCognitoIdentityProviderService.InitiateAuth',
     }
+
     const signInBody = {
         "AuthFlow": "USER_PASSWORD_AUTH",
         "ClientId": "6946r7ud6upca38ftmak3649rl",
@@ -254,7 +234,6 @@ router.post("/auth", async (req, res) => {
             "SECRET_HASH": "srIihqeBiw6QfIiYTptn1PfzbcdYR55ZM9hkL2c4geY="
         }
     }
-
 
     const result = await fetch(signUpUrl, {
         method: "POST",

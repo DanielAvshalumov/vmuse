@@ -17,10 +17,7 @@ const Main = ({ token }) => {
     const [batch, setBatch] = useState(1);
     const [cfg, setCfg] = useState(7)
     const [loading, setLoading] = useState(false);
-
-    let apiKey = "";
-    let modelKey = "";
-
+    
     let DAO = {
         jwt: token,
         body:{

@@ -46,7 +46,7 @@ const Profile = ({ setLoading, loading }) => {
     },[files]);
 
     useEffect(() => {
-        console.log(library);
+        console.log("library",library);
     },[library])
 
     const handleMouseEnter = (index) => {
@@ -66,8 +66,18 @@ const Profile = ({ setLoading, loading }) => {
                     <img src={item} width={'100%'} style={{display:'block'}}/>
                     {
                         hover === key &&
-                        <Button variant="contained" style={{position:"absolute",
-                        transform: 'translate(70%, -100%)' }}>Delete</Button>
+                        <Button name={item} variant="contained" style={{position:"absolute",
+                        transform: 'translate(70%, -120%)' }}
+                        onClick={(e) => {
+                            const fileName = e.target.name;
+                            let key = fileName.substring(fileName.indexOf('/',8)+1,fileName.indexOf('?'));
+                            console.log(key);
+                            FileService.deleteImageS3(key).then(res => {
+                                setLibrary(prev => (prev.filter(word => word !== fileName)));
+                                console.log(res);
+                            })
+                        }}
+                        >Delete</Button>
                     }
             </ImageListItem>
             )

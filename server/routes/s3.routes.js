@@ -56,11 +56,33 @@ router.get("/album", (req, res) => {
             })
         })
     },500);
-    
+});
 
-    
-    
-    
+router.delete('/delete-image/:image', (req, res) => {
+
+    const S3 = new AWS.S3({
+        accessKeyId: process.env.AWS_S3_ACCESS_KEY,
+        secretAccessKey: process.env.AWS_S3_SECRET_KEY,
+        region: "us-east-2"
+    });
+
+    const Key = req.params.image;
+    console.log(Key);
+
+    const params = {
+        Bucket: 'vmagbucket',
+        Key: Key
+    };
+
+    S3.deleteObject(params, (err, data) => {
+        if(err) {
+            console.error('Error deleting image:', err);
+            res.status(500).json({ error: 'Error deleting image' });
+        } else {
+            console.log(`Image ${Key} has been deleted`);
+            res.status(200).json({ message: 'Image Deleted, good job'});
+        }
+    })
 })
 
 router.post("/upload/gen", (req, res) => {
@@ -187,18 +209,6 @@ router.post("/generate", async (req, res) => {
     })
     console.log("results",result);
 })
-
-router.get('/set',function(req, res){
-    req.session.user = { name:'Chetan' };
-    res.send('Session set');
-    });
-    
-router.get('/get',function(req, res){
-    console.log(req.session.user);
-    res.send(req.session.user);
-
-    });
-
 
 
 export default router;

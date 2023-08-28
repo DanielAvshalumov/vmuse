@@ -12,7 +12,11 @@ class FileService {
     }
 
     getImagesS3() {
-        return axios.get(base+"/s3/album", {headers:{'Content-Type':'application/json'}})
+        return axios.get(base+"/s3/album", {headers:{'Content-Type':'application/json'}});
+    }
+
+    deleteImageS3(param) {
+        return axios.delete(base+`/s3/delete-image/${encodeURIComponent(param)}`, {headers:{'Content-Type':'application/json'}, withCredentials: true});
     }
 }
 

@@ -1,4 +1,4 @@
-import { FormControl, Grid, InputLabel, MenuItem, Paper, Select, Typography, Input, Button, CircularProgress, Grow, ImageListItem, ImageList } from "@mui/material";
+import { FormControl, Grid, InputLabel, MenuItem, Paper, Select, Typography, Button, CircularProgress, Grow, ImageListItem, ImageList } from "@mui/material";
 import {useState, useEffect} from 'react'
 import ProfilePicture from "../00003-898910079.png"
 import FileService from "../service/FileService";
@@ -8,6 +8,7 @@ const Profile = ({ setLoading, loading }) => {
 
     const [files, setFiles] = useState([]);
     const [library, setLibrary] = useState([]);
+    const [hover, setHover] = useState(null);
 
     const handleFileSelect = (e) => {
         setFiles(e.target.files);
@@ -48,11 +49,26 @@ const Profile = ({ setLoading, loading }) => {
         console.log(library);
     },[library])
 
+    const handleMouseEnter = (index) => {
+        setHover(index);
+    };
+
     const libraryElement = () => {
-        const res = library.map(item => {
+        const res = library.map((item,key) => {
             return (
-            <ImageListItem>
-                <img src={item} width={'20%'}/>
+            <ImageListItem key={key} onMouseEnter={() => handleMouseEnter(key)} onMouseLeave={() => {setHover(null)}} style={{
+                position: 'relative',
+                display: 'inline-block',
+                opacity: hover === key ? 0.7 : 1,
+                transition: 'opacity 0.3s ease-in-out',
+                cursor: 'pointer',
+              }}>
+                    <img src={item} width={'100%'} style={{display:'block'}}/>
+                    {
+                        hover === key &&
+                        <Button variant="contained" style={{position:"absolute",
+                        transform: 'translate(70%, -100%)' }}>Delete</Button>
+                    }
             </ImageListItem>
             )
         })

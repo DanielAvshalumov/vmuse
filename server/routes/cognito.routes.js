@@ -3,7 +3,7 @@ import AWS from "aws-sdk"
 
 const router = express.Router();
 
-router.post("/auth", async (req, res) => {
+router.post("/authenticate", async (req, res) => {
 
     const signUpUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
 
@@ -35,9 +35,11 @@ router.post("/auth", async (req, res) => {
     }).then(res => {
         return res.json()
     }).then(( data => {
+        console.log(data);
         console.log(!data.AuthenticationResult)
-        if(typeof (data.AuthenticationResult) === 'undefined') {
-            res.status(401);
+        if(!data.AuthenticationResult) {
+            console.log("hey")
+            res.send(401)
         } else {
             res.status(200).send({token: data.AuthenticationResult['IdToken'] })
         }

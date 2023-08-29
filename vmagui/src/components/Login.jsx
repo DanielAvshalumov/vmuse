@@ -12,14 +12,12 @@ const Login = ( {username, password, setUserName, setPassword, setToken}) => {
     const signIn = async () => {
         let result = await Gateway.authenticate({username:username, password:password}).then(res => {
             const statusCode = res.status
-            console.log(res.status)
-            if(statusCode === 401) {
-                setError("Authentication Failed");
-            } else if(statusCode === 200) {
-                console.log(res.data.token);
+            console.log('res status',res.status);
+            if(statusCode === 200) {
                 setToken(res.data.token);
-                // let setSession = Gateway.setSesh();
                 nav("/profile");
+            } else{
+                setError("Authentication Failed");
             }
         }).catch(err => {
             console.log('failed');

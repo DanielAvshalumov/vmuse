@@ -146,8 +146,6 @@ router.post("/upload/train", async (req, res) => {
             "response_data" : "File size too large"
         });
     } else {
-
-        
         const data = Buffer.from(req.files.image.data,'binary')
         sharp(data)
             .resize(512,512)
@@ -156,8 +154,9 @@ router.post("/upload/train", async (req, res) => {
             .then((output) => {
                 const params = {
                     Bucket: 'vmagbucket',
-                    Key: `${user.toLowerCase()}/train/${req.files.image.name}`,
-                    Body: output
+                    Key: `${user.toLowerCase()}/train/${req.files.image.name}.png`,
+                    Body: output,
+                    ContentType: 'image/png'
                 }
         
                 S3.upload(params, (err, data) => {
@@ -175,11 +174,7 @@ router.post("/upload/train", async (req, res) => {
 
         console.log(data.BYTES_PER_ELEMENT);
         console.log(img);
-
-        
     }
-
-    
 })
 
 router.post("/generate", async (req, res) => {

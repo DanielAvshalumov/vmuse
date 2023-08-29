@@ -6,7 +6,6 @@ import fileUpload from 'express-fileupload';
 import S3Routes from "./routes/s3.routes.js";
 import CognitoRoutes from "./routes/cognito.routes.js"
 import cors from "cors";
-import connect from 'connect-dynamodb';
 import {} from 'dotenv/config.js'
 
 const app = express();

@@ -4,7 +4,7 @@ import ProfilePicture from "../00003-898910079.png"
 import FileService from "../service/FileService";
 import Gateway from "../service/Gateway";
 
-const Profile = ({ setLoading, loading }) => {
+const Profile = ({ setLoading, loading, username }) => {
 
     const [files, setFiles] = useState([]);
     const [library, setLibrary] = useState([]);
@@ -19,7 +19,7 @@ const Profile = ({ setLoading, loading }) => {
         for(let i = 0; i < files.length; i++) {
             let formData = new FormData();
             console.log(files[i])
-            formData.append("image",files[i],`customeName${count}`);
+            formData.append("image",files[i],`${count++}`);
             const res = await FileService.uploadImageS3(formData).then(response => {
                 console.log(response);
             }).catch(err => {

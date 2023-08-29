@@ -40,7 +40,7 @@ router.get("/album", (req, res) => {
         .then(data => {
             let keyList = data.Contents.map(item => item.Key);
             keyList.forEach(key => {
-                if(key.includes(`${userName}/`) && key !== `${userName}/`){
+                if(key.includes(`${userName}/`) && key !== `${userName}/` && !key.includes("train")){
                     console.log(key)
                     let signedUrl = S3.getSignedUrl('getObject', {
                         Bucket: 'vmagbucket',
@@ -121,7 +121,7 @@ router.post("/upload/gen", (req, res) => {
 
 })
 
-router.post("/upload", async (req, res) => {
+router.post("/upload/train", async (req, res) => {
     
     const S3 = new AWS.S3();
 
@@ -156,7 +156,7 @@ router.post("/upload", async (req, res) => {
             .then((output) => {
                 const params = {
                     Bucket: 'vmagbucket',
-                    Key: `${user.toLowerCase()}/${req.files.image.name}`,
+                    Key: `${user.toLowerCase()}/train/${req.files.image.name}`,
                     Body: output
                 }
         

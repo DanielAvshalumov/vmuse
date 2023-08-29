@@ -8,7 +8,7 @@ import Profile from './Profile';
 import Dashboard from './Dashboard';
 import Login from './Login';
 
-const Main = ({ token }) => {
+const Main = ({ token, username }) => {
 
 
     const [resimages, setResImages] = useState([]);
@@ -115,6 +115,7 @@ const Main = ({ token }) => {
                     <Profile 
                         setLoading={setLoading}
                         loading={loading}
+                        username={username}
                         />}
                     />
                 <Route path="/dashboard" element={

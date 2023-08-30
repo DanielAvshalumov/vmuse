@@ -27,7 +27,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use('/cognito',CognitoRoutes);
 app.use('/s3',S3Routes);
 
-
+console.log("meme")
 
 app.listen(1337, () => {
     console.log("Server listening on port 1337")

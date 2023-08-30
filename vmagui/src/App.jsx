@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { Box, Card } from '@mui/material'
 import Main from './components/Main'
 import Login from './components/Login';
-import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useNavigate } from "react-router-dom";
+import SignUp from './components/SignUp';
 
 function App() {
 
@@ -14,6 +15,7 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
+          <Route path="/register" element={<SignUp setUserName={setUserName} setPassword={setPassword}/>} />
           <Route path="/" element={<Login username={username} password={password} setUserName={setUserName} setPassword={setPassword} setToken={setToken}/>} />
           <Route index path="/*" element = {<Main token={token} username={username}/>} />
         </Routes>

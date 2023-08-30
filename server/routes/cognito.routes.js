@@ -50,4 +50,14 @@ router.post("/authenticate", async (req, res) => {
 
 })
 
+router.post('/logout', (req, res) => {
+    req.session.destroy((err) => {
+      if (err) {
+        console.error('Error destroying session:', err);
+        return res.status(500).send('Error logging out');
+      }
+      return res.redirect('/login');
+    });
+});
+
 export default router;

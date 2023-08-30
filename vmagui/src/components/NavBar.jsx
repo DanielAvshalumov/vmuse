@@ -6,21 +6,8 @@ const NavBar = () => {
 
     const nav = useNavigate();
 
-    const signIn = async () => {
-        let result = await Gateway.authenticate().then( (res) => {
-            console.log(res);
-        })
-        console.log(result)
-    }
 
-    const set = () => {
-        let res = Gateway.setSesh();
-    }
 
-    const get = () => {
-        let res = Gateway.getCredentials();
-        console.log("get creds")
-    }
     const navProfile = () => {
         nav("/profile");
     }
@@ -43,8 +30,7 @@ const NavBar = () => {
                             <Button  sx={{ marginLeft:"50px", color:"white" }} onClick={navAdvanced}>Advanced</Button>
                             <Button  sx={{ marginLeft:"50px", color:"white"}} onClick={navProfile}>Train</Button>
 
-                            <Button variant="contained" sx={{ marginLeft: "750px" }} onClick={set} >Sign Out</Button>
-                            <Button variant="standard" sx={{ color: "white" }} onClick={get}>Sign Up</Button>
+                            <Button variant="contained" sx={{ marginLeft: "750px" }} >Log Out</Button>
                         </Box>
                     </Toolbar>
                 </AppBar>

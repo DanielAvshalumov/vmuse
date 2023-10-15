@@ -202,7 +202,6 @@ router.post("/generate", async (req, res) => {
     }).catch(err => {
         console.log(err);
     })
-    console.log("results",result);
 })
 
 

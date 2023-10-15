@@ -35,8 +35,22 @@ const Login = ( {username, password, setUserName, setPassword, setToken}) => {
         <>
             <Box display="flex" flexDirection="column" alignItems="center" mt={25}>
                 <Typography variant="h1" color="primary" mb={5}>Log In</Typography>
-                <TextField label="User Name" variant="filled" color="secondary" name="username" InputLabelProps={{ style:{color:"white"}}} onChange={(e) =>{ setUserName(e.target.value)}}/>
-                <TextField label="Password" variant="filled" color="secondary" name="password" InputLabelProps={{ style:{color:"white"}}} onChange={(e) => { setPassword(e.target.value)} }/>
+                <TextField 
+                    label="User Name" 
+                    variant="filled" 
+                    color="secondary" 
+                    name="username" 
+                    InputLabelProps={{ style:{color:"white"}}} 
+                    onChange={(e) =>{ setUserName(e.target.value)}}
+                    sx={{ input: {color: 'white'} }}/>
+                <TextField 
+                    label="Password" 
+                    variant="filled" 
+                    color="secondary" 
+                    name="password" 
+                    InputLabelProps={{ style:{color:"white"}}} 
+                    onChange={(e) => { setPassword(e.target.value)}}
+                    sx={{ input: {color: 'white'} }}/>
                 <Button variant="contained" onClick={signIn} sx={{ marginTop:"30px" }} > Submit </Button>
                 {error.length > 0 && true ? <Typography variant="body1" mt={3} sx={{ color:"white" }} >{error}</Typography> : ""}
                 <Typography variant="h4" color="primary" mb={3} mt={4}>Don't have an account?</Typography>

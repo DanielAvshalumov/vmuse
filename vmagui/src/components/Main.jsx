@@ -72,16 +72,18 @@ const Main = ({ token, username }) => {
     // Functions
     const handleRequest = async () => {
         setLoading(true);
-
+        console.log('started')
         const res = await Gateway.generate(DAO).then(response => {
             console.log(response);
             let base64Image = response.data.data;
             console.log(base64Image);
             setResImages(base64Image);
+        }).catch(err => {
+            console.log(err);
         });
 
         setLoading(false);
-        
+        console.log('failed')
         console.log(resimages);
     }
 
@@ -90,9 +92,7 @@ const Main = ({ token, username }) => {
         console.log("IMAGES",resimages);
     },[resimages]);
 
-    useEffect(() => {
-        console.log(DAO);
-    },[prompt,steps,batch,cfg]);
+  
 
     // Dom Elements
     

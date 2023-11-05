@@ -14,6 +14,7 @@ router.get("/album", (req, res) => {
         region: "us-east-2"
     });
     const S3 = new AWS.S3();
+    
     const ddb = new AWS.DynamoDB();
     let userName;
     const params = {
@@ -198,10 +199,18 @@ router.post("/generate", async (req, res) => {
     .then(data => {
         console.log("data",data)
         console.log("jwt",jwt_token)
-        res.send({"status":"200","data":data.output.images});
+        const length = Object.keys(data).length;
+        console.log("condition" , length === 1)
+        if(length === 1) {
+            console.log('reached condition')
+            res.status(503).send("error generating");
+        } else {
+            res.send({"status":"200","data":data.output.images});
+        }
     }).catch(err => {
         console.log(err);
     })
+    console.log('fetch failed');
 })
 
 

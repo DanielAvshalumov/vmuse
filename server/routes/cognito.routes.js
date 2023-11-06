@@ -3,9 +3,66 @@ import AWS from "aws-sdk"
 
 const router = express.Router();
 
+router.post("/authorize", (req, res) => {
+    const signUpUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
+
+    const firstName = req.body.firstName;
+    const lastName = req.body.lastName;
+    const email = req.body.email;
+    const birthdate = req.body.birthdate;
+    const phoneNumber = req.body.phoneNumber;
+
+    const signInHeaders = {
+        'Content-Type': 'application/x-amz-json-1.1',
+        'X-Amz-Target': 'AWSCognitoIdentityProviderService.SignUp',
+    }
+
+    const signUpBody = {
+        "ClientId": "6946r7ud6upca38ftmak3649rl",
+        "Username": "Danila",
+        "Password": "Mymom@666",
+        "SecretHash": "srIihqeBiw6QfIiYTptn1PfzbcdYR55ZM9hkL2c4geY=",
+        "UserAttributes" : [
+            {
+                "Name": "given_name",
+                "Value": `${firstName}`
+            },
+            {
+                "Name": "family_name",
+                "Value": `${lastName}`
+            },
+            {
+                "Name": "email",
+                "Value": `${email}`
+            },
+            {
+                "Name": "birthdate",
+                "Value": `${birthdate}`
+            },
+            {
+                "Name": "phone_number",
+                "Value": `${phoneNumber}`
+            }
+        ]
+    }
+
+    const result = fetch(signUpUrl, {
+        method: "POST",
+        headers: signInHeaders,
+        body: JSON.stringify(signUpBody),
+    }).then(res => {
+        return res.json();
+    }).then(data => {
+        // Send res status
+        
+    })
+
+
+})
+
 router.post("/authenticate", async (req, res) => {
 
-    const signUpUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
+    const signInUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
 
     const username = req.body.username;
     const password = req.body.password;
@@ -28,7 +85,7 @@ router.post("/authenticate", async (req, res) => {
         }
     }
 
-    const result = await fetch(signUpUrl, {
+    const result = await fetch(signInUrl, {
         method: "POST",
         headers: signInHeaders,
         body: JSON.stringify(signInBody),

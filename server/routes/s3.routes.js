@@ -200,7 +200,6 @@ router.post("/generate", async (req, res) => {
         console.log("data",data)
         console.log("jwt",jwt_token)
         const length = Object.keys(data).length;
-        console.log("condition" , length === 1)
         if(length === 1) {
             console.log('reached condition')
             res.status(503).send("error generating");

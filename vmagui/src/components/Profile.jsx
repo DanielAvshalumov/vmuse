@@ -1,4 +1,4 @@
-import { FormControl, Grid, InputLabel, MenuItem, Paper, Select, Typography, Button, CircularProgress, Grow, ImageListItem, ImageList } from "@mui/material";
+import { FormControl, Grid, InputLabel, MenuItem, Paper, Select, Typography, Button, CircularProgress, Grow, ImageListItem, ImageList, Box, LinearProgress } from "@mui/material";
 import {useState, useEffect} from 'react'
 import ProfilePicture from "../00003-898910079.png"
 import FileService from "../service/FileService";
@@ -9,6 +9,7 @@ const Profile = ({ setLoading, loading, username }) => {
     const [files, setFiles] = useState([]);
     const [library, setLibrary] = useState([]);
     const [hover, setHover] = useState(null);
+    const [progress, setProgress] = useState(0);
 
     const handleFileSelect = (e) => {
         setFiles(e.target.files);
@@ -100,6 +101,9 @@ const Profile = ({ setLoading, loading, username }) => {
                             <input id="likeness-upload" type="file" multiple onChange={handleFileSelect}/>
                             <Button variant="contained" onClick={handleImageUpload}>Upload</Button>
                         </FormControl>
+                        {<Box mt={4} sx={{ width: '100%' }}>
+                            <LinearProgress variant="determinate" value={progress} />
+                        </Box>}
                     </Paper>
                     <Paper elevation={4} sx={{ marginTop:"10px"}}>
                         <Typography variant="h2" textAlign="center">

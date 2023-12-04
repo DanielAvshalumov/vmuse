@@ -2,7 +2,7 @@ import { Box, Grid, TextField, Button } from "@mui/material";
 import Gallery from "./Gallery";
 
 
-const Dashboard = ({ resimages, loading }) => {
+const Dashboard = ({ resimages, loading, prompt, setPrompt, handleRequest }) => {
 
     return (
         <>
@@ -14,11 +14,23 @@ const Dashboard = ({ resimages, loading }) => {
                                 <TextField placeholder="Prompt" sx={{ marginRight:"20px" }}/>
                                 <Button variant="contained">Generate</Button>
                             </Box>
-                            <Box display="flex">
-                                <Button variant="contained">Overfit</Button>
-                                <Button variant="contained">Sharpen</Button>
-                                <Button variant="contained">Lorem</Button>
-                                <Button variant="contained">Ipsum</Button>
+                            <Box display="flex" flexDirection="column" mt={4}>
+                                <Button variant="contained" onClick={() => {
+                                    setPrompt("Cowboy")
+                                    handleRequest()
+                                }}>Cowboy</Button>
+                                <Button variant="contained" onClick={() => {
+                                    setPrompt("Astronaut")
+                                    handleRequest()
+                                }}>Astronaut</Button>
+                                <Button variant="contained" onClick={() => {
+                                    setPrompt("Jedi")
+                                    handleRequest()
+                                }}>Star Wars</Button>
+                                <Button variant="contained" onClick={() => {
+                                    setPrompt("Medieval Knight")
+                                    handleRequest()
+                                }}>Medieval Knight</Button>
                             </Box>
                         </Box>
 

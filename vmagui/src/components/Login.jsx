@@ -55,6 +55,9 @@ const Login = ( {username, password, setUserName, setPassword, setToken}) => {
                 {error.length > 0 && true ? <Typography variant="body1" mt={3} sx={{ color:"white" }} >{error}</Typography> : ""}
                 <Typography variant="h4" color="primary" mb={3} mt={4}>Don't have an account?</Typography>
                 <Button variant="contained" onClick={() => {nav('/register')}}>Register</Button>
+                <Typography variant="h5" color="primary" mt={3}>Confirm your Account</Typography>
+                <TextField label="Confirmation Code" InputLabelProps={{ style:{color:"white"}}} sx={{ marginBottom:"4px" }}/>
+                <Button variant="contained">Confirm</Button>
             </Box>
         </>
     )

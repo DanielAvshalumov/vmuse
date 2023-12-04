@@ -6,8 +6,6 @@ const NavBar = () => {
 
     const nav = useNavigate();
 
-
-
     const navProfile = () => {
         nav("/profile");
     }
@@ -16,6 +14,9 @@ const NavBar = () => {
     }
     const navDashboard = () => {
         nav("/dashboard");
+    }
+    const logOut = () => {
+        nav("/")
     }
 
     return (
@@ -30,7 +31,7 @@ const NavBar = () => {
                             <Button  sx={{ marginLeft:"50px", color:"white" }} onClick={navAdvanced}>Advanced</Button>
                             <Button  sx={{ marginLeft:"50px", color:"white"}} onClick={navProfile}>Train</Button>
 
-                            <Button variant="contained" sx={{ marginLeft: "750px" }} >Log Out</Button>
+                            <Button variant="contained" onClick={logOut} sx={{ marginLeft: "750px" }} >Log Out</Button>
                         </Box>
                     </Toolbar>
                 </AppBar>

@@ -107,6 +107,29 @@ router.post("/authenticate", async (req, res) => {
 
 })
 
+router.post('/delete', (req, res) => {
+    AWS.config.update({
+        accessKeyId: process.env.AWS_S3_ACCESS_KEY,
+        secretAccessKey: process.env.AWS_S3_SECRET_KEY,
+        region: "us-east-2"
+    })
+
+    const cognito = new AWS.CognitoIdentityServiceProvider();
+
+    const params = {
+        "UserPoolId" : "us-east-2_6i4Ax5iqu",
+        "Username" : "Danila"
+    }
+
+    cognito.adminDeleteUser(params, (err, data) => {
+        if(err) {
+            console.log('error', err);
+        } else {
+            console.log('success', data);
+        }
+    })
+})
+
 router.post('/logout', (req, res) => {
     req.session.destroy((err) => {
       if (err) {

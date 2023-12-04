@@ -1,7 +1,10 @@
 import { FormLabel, TextField, Typography, Box, Button, Paper } from '@mui/material'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 
 const SignUp = ({ setUserName, setPassword }) => {
+
+    const nav = useNavigate();
 
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
@@ -28,6 +31,7 @@ const SignUp = ({ setUserName, setPassword }) => {
                     <FormLabel sx={{ color:"white" }}>Phone Number</FormLabel>
                     <TextField sx={{ input: {color: 'white'} }}/>
                     <Button variant="contained"> Sign Up</Button>
+                    <Button variant="contained" onClick={() =>{nav("/")}}>Go Back</Button>
                 </Box>
         </>
     )

@@ -73,17 +73,25 @@ const Main = ({ token, username }) => {
     const handleRequest = async () => {
         setLoading(true);
         console.log('started')
-        const res = await Gateway.generate(DAO).then(response => {
-            console.log(response);
-            let base64Image = response.data.data;
-            console.log(base64Image);
-            setResImages(base64Image);
-        }).catch(err => {
-            console.log(err);
-        });
-
+        let steps = DAO.body["input"]["steps"];
+        let batch = DAO.body["input"]["batch_size"];
+        let cfg = DAO.body["input"]["cfg_scale"];
+        console.log(steps, batch, cfg);
+        console.log((typeof(steps) , typeof(batch), typeof(cfg)));
+        if(typeof(steps) != "number" || typeof(batch) != "number" || typeof(cfg) != "number")  {
+            console.log("I cant let you do that dave");
+            console.log('failed');
+        } else {
+            const res = await Gateway.generate(DAO).then(response => {
+                console.log(response);
+                let base64Image = response.data.data;
+                console.log(base64Image);
+                setResImages(base64Image);
+            }).catch(err => {
+                console.log(err);
+            });
+        }
         setLoading(false);
-        console.log('failed')
         console.log(resimages);
     }
 
@@ -120,8 +128,11 @@ const Main = ({ token, username }) => {
                     />
                 <Route path="/dashboard" element={
                     <Dashboard
+                        prompt={prompt}
+                        setPrompt={setPrompt}
                         resimages={resimages}
                         loading={loading}
+                        handleRequest={handleRequest}
                          />} 
                     />
             </Routes>

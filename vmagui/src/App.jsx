@@ -15,7 +15,7 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
-          <Route path="/register" element={<SignUp setUserName={setUserName} setPassword={setPassword}/>} />
+          <Route path="/register" element={<SignUp username={username} setUserName={setUserName} password={password} setPassword={setPassword}/>} />
           <Route path="/" element={<Login username={username} password={password} setUserName={setUserName} setPassword={setPassword} setToken={setToken}/>} />
           <Route index path="/*" element = {<Main token={token} username={username}/>} />
         </Routes>

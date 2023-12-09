@@ -3,8 +3,38 @@ import AWS from "aws-sdk"
 
 const router = express.Router();
 
+const cognitoURL = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu"
+
+router.post("/confirmation", (req, res) => {
+    
+    const confirmationCode = req.body.confirmationCode;
+
+    const headers = {
+        'Content-Type': 'application/x-amz-json-1.1',
+        'X-Amz-Target': 'AWSCognitoIdentityProviderService.ConfirmSignUp'
+    }
+
+    const body = {
+        "ClientId":"6946r7ud6upca38ftmak3649rl",
+        "ConfirmationCode":"259364",
+        "Username":"Danila",
+        "SecretHash": "srIihqeBiw6QfIiYTptn1PfzbcdYR55ZM9hkL2c4geY="
+    }
+
+    const result = fetch(cognitoURL, {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify(body)
+    }).then(res => {
+        return res.json()
+    }).then(data => {
+        // TODO
+        console.log(data);
+    })
+
+})
+
 router.post("/authorize", (req, res) => {
-    const signUpUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
 
     const firstName = req.body.firstName;
     const lastName = req.body.lastName;
@@ -19,8 +49,8 @@ router.post("/authorize", (req, res) => {
 
     const signUpBody = {
         "ClientId": "6946r7ud6upca38ftmak3649rl",
-        "Username": "Danila",
-        "Password": "Mymom@666",
+        "Username": `${req.body.username}`,
+        "Password": `${req.body.password}`,
         "SecretHash": "srIihqeBiw6QfIiYTptn1PfzbcdYR55ZM9hkL2c4geY=",
         "UserAttributes" : [
             {
@@ -46,14 +76,14 @@ router.post("/authorize", (req, res) => {
         ]
     }
 
-    const result = fetch(signUpUrl, {
+    const result = fetch(cognitoURL, {
         method: "POST",
         headers: signInHeaders,
         body: JSON.stringify(signUpBody),
     }).then(res => {
         return res.json();
     }).then(data => {
-        // Send res status
+        console.log(data);
         
     })
 
@@ -61,8 +91,6 @@ router.post("/authorize", (req, res) => {
 })
 
 router.post("/authenticate", async (req, res) => {
-
-    const signInUrl = "https://cognito-idp.us-east-2.amazonaws.com/6i4Ax5iqu";
 
     const username = req.body.username;
     const password = req.body.password;
@@ -85,7 +113,7 @@ router.post("/authenticate", async (req, res) => {
         }
     }
 
-    const result = await fetch(signInUrl, {
+    const result = await fetch(cognitoURL, {
         method: "POST",
         headers: signInHeaders,
         body: JSON.stringify(signInBody),

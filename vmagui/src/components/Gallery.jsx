@@ -1,4 +1,4 @@
-import { CircularProgress, ImageList, ImageListItem } from "@mui/material";
+import { CircularProgress, ImageList, ImageListItem, Box } from "@mui/material";
 import FileService from "../service/FileService"
 import { Buffer } from "buffer";
 
@@ -26,16 +26,18 @@ const Gallery = ({resimages, loading}) => {
     ))
 
     return (
-        <>
-             {!loading ? 
+        <> 
+             <Box bgcolor="white" sx={{ maxWidth:'auto', maxHeight:'auto' }} alignContent="center">
+                {!loading ? 
 
-                <ImageList cols={4} variant="woven">
-                    {images}
-                </ImageList> : 
+                    <ImageList cols={4} variant="woven">
+                        {images}
+                    </ImageList> : 
 
-                <CircularProgress />
+                    <CircularProgress />
 
-            }
+                }
+            </Box>
         </>
     )
 }

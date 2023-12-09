@@ -17,19 +17,23 @@ const Dashboard = ({ resimages, loading, prompt, setPrompt, handleRequest }) => 
                             <Box display="flex" flexDirection="column" mt={4}>
                                 <Button variant="contained" onClick={() => {
                                     setPrompt("Cowboy")
+                                    setTimeout(() => {},2000)
                                     handleRequest()
                                 }}>Cowboy</Button>
                                 <Button variant="contained" onClick={() => {
                                     setPrompt("Astronaut")
+                                    setTimeout(() => {},2000)
                                     handleRequest()
                                 }}>Astronaut</Button>
                                 <Button variant="contained" onClick={() => {
                                     setPrompt("Jedi")
+                                    setTimeout(() => {},2000)
                                     handleRequest()
                                 }}>Star Wars</Button>
                                 <Button variant="contained" onClick={() => {
                                     setPrompt("Medieval Knight")
-                                    handleRequest()
+                                    setTimeout(() => {handleRequest()},2000)
+                                    
                                 }}>Medieval Knight</Button>
                             </Box>
                         </Box>

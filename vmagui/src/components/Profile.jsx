@@ -41,6 +41,19 @@ const Profile = ({ setLoading, loading, username }) => {
     useEffect(() => {
         handleInitialLibrary();
     },[])
+    
+    const uploadAnimation = () => {
+        const timer = setInterval(() => {
+        setProgress((oldProgress) => {
+        if (oldProgress === 100) {
+          return 0;
+        }
+        oldProgress += 1
+      });
+    }, 5000);
+
+    };
+    
 
     useEffect(() => {
         console.log(files);
@@ -98,8 +111,8 @@ const Profile = ({ setLoading, loading, username }) => {
                             Upload your "likeness"
                         </Typography>
                         <FormControl>
-                            <input id="likeness-upload" type="file" multiple onChange={handleFileSelect}/>
-                            <Button variant="contained" onClick={handleImageUpload}>Upload</Button>
+                            <input id="likeness-upload" type="file" onChange={handleFileSelect}/>
+                            <Button variant="contained" onClick={uploadAnimation}>Upload</Button>
                         </FormControl>
                         {<Box mt={4} sx={{ width: '100%' }}>
                             <LinearProgress variant="determinate" value={progress} />
